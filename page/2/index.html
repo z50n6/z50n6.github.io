@@ -180,12 +180,12 @@
       <span class="post-date__d">28</span>
     </div>
     <div class="content">
-      <a href="/2026/06/28/ssrf/">
-        <h2 class="post-title">SSRF 服务器端请求伪造</h2>
+      <a href="/2026/06/28/weak-password/">
+        <h2 class="post-title">弱口令</h2>
       </a>
-      <a href="/2026/06/28/ssrf/">
+      <a href="/2026/06/28/weak-password/">
           <div class="post-abstract">
-            一、原理 服务器根据用户提交的 URL 发起 HTTP 请求。典型场景是”百度识图”——你给一个图片 URL，服务器去拉这张图然后做识别。
+            一、概述 弱口令（Weak Password）没有严格定义——凡是 容易被猜解或能被工具快速破解的口令 都是弱口令。 两个主要成因： 管理员安全意识不足，用了简单密码 平台默认初始密码，部署后没改 弱口令危害极大——不需要 0day，不需要复杂利用链，猜对了就直接拿权限。
           </div>
       </a>
       <div class="post-meta-row">
@@ -196,7 +196,7 @@
             <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
           
         
-        <span class="post-meta-row__read">· 16 分钟</span>
+        <span class="post-meta-row__read">· 3 分钟</span>
       </div>
     </div>
   </section>
@@ -209,12 +209,12 @@
       <span class="post-date__d">28</span>
     </div>
     <div class="content">
-      <a href="/2026/06/28/subdomain-takeover-cors-jsonp/">
-        <h2 class="post-title">子域名接管 / CORS 跨域 / JSONP 回调</h2>
+      <a href="/2026/06/28/file-upload/">
+        <h2 class="post-title">任意文件上传</h2>
       </a>
-      <a href="/2026/06/28/subdomain-takeover-cors-jsonp/">
+      <a href="/2026/06/28/file-upload/">
           <div class="post-abstract">
-            一、前置知识：同源策略 同源策略（Same-Origin Policy，SOP）是浏览器核心安全机制——限制来自一个源的文档或脚本与另一个源的资源交互。
+            一、概述 1.1 是什么 文件上传是 Web 应用的必备功能——头像上传、附件分享等。如果服务器配置不当或没有充分过滤，用户可以上传任意文件（恶意脚本、exe 程序等），这就是 任意文件上传漏洞 。通过它获取的网站后门叫 WebShell 。
           </div>
       </a>
       <div class="post-meta-row">
@@ -225,7 +225,7 @@
             <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
           
         
-        <span class="post-meta-row__read">· 9 分钟</span>
+        <span class="post-meta-row__read">· 13 分钟</span>
       </div>
     </div>
   </section>
@@ -267,12 +267,12 @@
       <span class="post-date__d">28</span>
     </div>
     <div class="content">
-      <a href="/2026/06/28/weak-password/">
-        <h2 class="post-title">弱口令</h2>
+      <a href="/2026/06/28/ssrf/">
+        <h2 class="post-title">SSRF 服务器端请求伪造</h2>
       </a>
-      <a href="/2026/06/28/weak-password/">
+      <a href="/2026/06/28/ssrf/">
           <div class="post-abstract">
-            一、概述 弱口令（Weak Password）没有严格定义——凡是 容易被猜解或能被工具快速破解的口令 都是弱口令。 两个主要成因： 管理员安全意识不足，用了简单密码 平台默认初始密码，部署后没改 弱口令危害极大——不需要 0day，不需要复杂利用链，猜对了就直接拿权限。
+            一、原理 服务器根据用户提交的 URL 发起 HTTP 请求。典型场景是”百度识图”——你给一个图片 URL，服务器去拉这张图然后做识别。
           </div>
       </a>
       <div class="post-meta-row">
@@ -283,7 +283,7 @@
             <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
           
         
-        <span class="post-meta-row__read">· 3 分钟</span>
+        <span class="post-meta-row__read">· 16 分钟</span>
       </div>
     </div>
   </section>
@@ -412,23 +412,23 @@
       <span class="post-date__d">24</span>
     </div>
     <div class="content">
-      <a href="/2026/05/24/doh-dot/">
-        <h2 class="post-title">DoH与DoT加密DNS</h2>
+      <a href="/2026/05/24/dns-hijacking/">
+        <h2 class="post-title">DNS劫持原理与防护</h2>
       </a>
-      <a href="/2026/05/24/doh-dot/">
+      <a href="/2026/05/24/dns-hijacking/">
           <div class="post-abstract">
-            解析 一、为什么需要加密 DNS？ 传统 DNS 使用 UDP&#x2F;TCP 53 端口 ，查询和应答以 明文 传输： 1 2 你的设备 ──明文 DNS 查询──→ DNS 服务器 ←──明文 DNS 应答── 这…
+            一、DNS 是什么？ DNS（Domain Name System，域名系统）是互联网的「电话本」。 当你在浏览器输入 www.baidu.com 时，系统不会直接连这个字符串，而是先向 DNS 服务器发起查询，把域名翻…
           </div>
       </a>
       <div class="post-meta-row">
         
           
-            <a class="tagchip" href="/tags/DNS/">DNS</a>
-          
             <a class="tagchip" href="/tags/%E7%BD%91%E7%BB%9C/">网络</a>
           
+            <a class="tagchip" href="/tags/DNS/">DNS</a>
+          
         
-        <span class="post-meta-row__read">· 8 分钟</span>
+        <span class="post-meta-row__read">· 13 分钟</span>
       </div>
     </div>
   </section>
@@ -441,23 +441,23 @@
       <span class="post-date__d">24</span>
     </div>
     <div class="content">
-      <a href="/2026/05/24/dns-hijacking/">
-        <h2 class="post-title">DNS劫持原理与防护</h2>
+      <a href="/2026/05/24/doh-dot/">
+        <h2 class="post-title">DoH与DoT加密DNS</h2>
       </a>
-      <a href="/2026/05/24/dns-hijacking/">
+      <a href="/2026/05/24/doh-dot/">
           <div class="post-abstract">
-            一、DNS 是什么？ DNS（Domain Name System，域名系统）是互联网的「电话本」。 当你在浏览器输入 www.baidu.com 时，系统不会直接连这个字符串，而是先向 DNS 服务器发起查询，把域名翻…
+            解析 一、为什么需要加密 DNS？ 传统 DNS 使用 UDP&#x2F;TCP 53 端口 ，查询和应答以 明文 传输： 1 2 你的设备 ──明文 DNS 查询──→ DNS 服务器 ←──明文 DNS 应答── 这…
           </div>
       </a>
       <div class="post-meta-row">
         
           
-            <a class="tagchip" href="/tags/DNS/">DNS</a>
-          
             <a class="tagchip" href="/tags/%E7%BD%91%E7%BB%9C/">网络</a>
           
+            <a class="tagchip" href="/tags/DNS/">DNS</a>
+          
         
-        <span class="post-meta-row__read">· 13 分钟</span>
+        <span class="post-meta-row__read">· 8 分钟</span>
       </div>
     </div>
   </section>
@@ -510,9 +510,9 @@
       <div class="post-meta-row">
         
           
-            <a class="tagchip" href="/tags/BurpSuite/">BurpSuite</a>
-          
             <a class="tagchip" href="/tags/%E5%AE%89%E5%85%A8%E5%B7%A5%E5%85%B7/">安全工具</a>
+          
+            <a class="tagchip" href="/tags/BurpSuite/">BurpSuite</a>
           
         
         <span class="post-meta-row__read">· 2 分钟</span>
