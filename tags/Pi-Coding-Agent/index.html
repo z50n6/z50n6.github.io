@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="" href="/">首页</a>
+      
+        <a class="is-active" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -121,6 +160,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">09月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/09/28/pi-coding-agent-windows-setup/">
         <h2 class="post-title">Pi Coding Agent Windows 原生环境配置指南</h2>
@@ -130,30 +173,22 @@
             这套配置不碰插件开发，也不讲 Pi 的核心机制，只解决一件事： 把 Pi 装在 Windows 原生环境（而不是 WSL2）之后，怎么让它别在 bash 上栽跟头 。 前置依赖四个工具，缺一个后面的配置都白搭： 工具 用途 ripgrep （ rg ） 文件内容 &#x2F;
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-09-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                Pi Coding Agent
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/Pi-Coding-Agent/">Pi Coding Agent</a>
+          
         
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
 
 
 </div>
+
 
 
 

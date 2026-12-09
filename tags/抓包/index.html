@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="" href="/">首页</a>
+      
+        <a class="is-active" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -121,6 +160,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">08月</span>
+      <span class="post-date__d">14</span>
+    </div>
     <div class="content">
       <a href="/2025/08/14/wechat-service-account-capture/">
         <h2 class="post-title">服务号渗透测试抓包问题解决(使用Burpsuite抓取手机app数据)</h2>
@@ -130,24 +173,15 @@
             这里渗透目标的服务号在PC端不能正常访问，且在手机上访问时可以的 所以，这里将手机数据转发至BurpSuite上。如何转发呢？
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2025-08-14</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                渗透测试
-                
-                  ，
-                
-            
-
-                抓包
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">渗透测试</a>
+          
+            <a class="tagchip" href="/tags/%E6%8A%93%E5%8C%85/">抓包</a>
+          
         
+        <span class="post-meta-row__read">· 1 分钟</span>
       </div>
     </div>
   </section>
@@ -155,6 +189,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">03月</span>
+      <span class="post-date__d">25</span>
+    </div>
     <div class="content">
       <a href="/2025/03/25/wechat-miniprogram-capture/">
         <h2 class="post-title">微信小程序抓包配置教程</h2>
@@ -164,30 +202,22 @@
             安卓系统抓包（微信小程序）： 1、安卓系统7.0以下版本，不管微信任意版本，都会信任系统提供的证书 2、安卓系统7.0以上版本，微信7.0以下版本，微信会信任系统提供的证书 3、安卓系统7.0以上版本，微信7.0以上版本…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2025-03-25</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                渗透测试
-                
-                  ，
-                
-            
-
-                抓包
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">渗透测试</a>
+          
+            <a class="tagchip" href="/tags/%E6%8A%93%E5%8C%85/">抓包</a>
+          
         
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
 
 
 </div>
+
 
 
 

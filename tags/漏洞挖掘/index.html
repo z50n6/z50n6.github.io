@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="" href="/">首页</a>
+      
+        <a class="is-active" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -121,6 +160,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">14</span>
+    </div>
     <div class="content">
       <a href="/2026/06/14/authz-misconceptions/">
         <h2 class="post-title">越权误区</h2>
@@ -130,24 +173,15 @@
             一句话总结： 平行越权改ID，垂直越权改鉴权。 核心区分 漏洞类型 操作方式 本质 平行越权 替换请求中的 资源ID （如 userId 、 orderId ） 用 A 的身份，访问 B 的数据 垂直越权 替换请求中的…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-14</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                渗透测试
-                
-                  ，
-                
-            
-
-                漏洞挖掘
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">渗透测试</a>
+          
+            <a class="tagchip" href="/tags/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98/">漏洞挖掘</a>
+          
         
+        <span class="post-meta-row__read">· 1 分钟</span>
       </div>
     </div>
   </section>
@@ -155,6 +189,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">14</span>
+    </div>
     <div class="content">
       <a href="/2026/06/14/ssrf-vs-url-redirect/">
         <h2 class="post-title">SSRF 和 URL 跳转的误区及测试插件介绍</h2>
@@ -164,24 +202,15 @@
             SSRF 和 URL 跳转的区别 用大白话来讲（不看官方定义，按我的理解写）： SSRF（服务端请求伪造）： 攻击者通过前端的输入点，让 服务器 主动向该服务器内网或其他网站发起了一个请求。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-14</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                渗透测试
-                
-                  ，
-                
-            
-
-                漏洞挖掘
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">渗透测试</a>
+          
+            <a class="tagchip" href="/tags/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98/">漏洞挖掘</a>
+          
         
+        <span class="post-meta-row__read">· 4 分钟</span>
       </div>
     </div>
   </section>
@@ -189,6 +218,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">16</span>
+    </div>
     <div class="content">
       <a href="/2025/06/16/seeyon-oa-vulns/">
         <h2 class="post-title">致远OA前台和后台的几个中危漏洞</h2>
@@ -198,24 +231,15 @@
             前言 在渗透测试项目中，OA系统通常被视为较为棘手的攻击目标，尤其是当系统配备了WAF时，难度更是大幅提升。 以下列举几个互联网上较少被提及的致远OA中危漏洞，这些漏洞几乎存在于所有版本中 前台漏洞 用户名枚举的几个接口…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2025-06-16</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                渗透测试
-                
-                  ，
-                
-            
-
-                漏洞挖掘
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">渗透测试</a>
+          
+            <a class="tagchip" href="/tags/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98/">漏洞挖掘</a>
+          
         
+        <span class="post-meta-row__read">· 5 分钟</span>
       </div>
     </div>
   </section>
@@ -223,6 +247,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">09月</span>
+      <span class="post-date__d">07</span>
+    </div>
     <div class="content">
       <a href="/2024/09/07/login-attack-surface/">
         <h2 class="post-title">登录框攻击面思路</h2>
@@ -232,30 +260,22 @@
             参考链接： 登陆页面渗透测试常见的几种思路与总结 WEB漏洞 | 常见漏洞详解与思路技巧！ 登陆页面&#x2F;登陆框渗透测试思路 登录框界面之渗透测试思路总结 登录界面——渗你千千万万遍 渗透测试中登录框骚操作总结 如…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2024-09-07</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                渗透测试
-                
-                  ，
-                
-            
-
-                漏洞挖掘
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">渗透测试</a>
+          
+            <a class="tagchip" href="/tags/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98/">漏洞挖掘</a>
+          
         
+        <span class="post-meta-row__read">· 16 分钟</span>
       </div>
     </div>
   </section>
 
 
 </div>
+
 
 
 

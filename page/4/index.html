@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="is-active" href="/">首页</a>
+      
+        <a class="" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -109,12 +148,37 @@
   <div class="content-container">
 
     
+    <section class="hero">
+      <h1 class="hero__title">
+        
+          写点东西，<br><span class="hero__em">把踩过的坑留下来。</span>
+        
+      </h1>
+      
+        <p class="hero__desc">一个安服从业者的个人 wiki——记录渗透测试、应急响应和漏洞分析中的踩坑与思考。</p>
+      
+      <div class="hero__stats">
+        <span>56 篇</span>
+        <span>5 个分类</span>
+        <span>35 个标签</span>
+        <span>最近更新 2026.12.09</span>
+      </div>
+      
+        <div class="hero__note"><i class="dot"></i>写点东西，保持思考 · 安全学习之路</div>
+      
+    </section>
+
+    
 
 
 <div class="post-list">
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">12月</span>
+      <span class="post-date__d">31</span>
+    </div>
     <div class="content">
       <a href="/2023/12/31/business-logic/">
         <h2 class="post-title">业务逻辑漏洞</h2>
@@ -124,24 +188,15 @@
             1、业务安全概述 1.1业务安全现状 1.1.1、业务逻辑漏洞 近年来，随着信息化技术的迅速发展和全球一体化进程的不断加快，计算机和⽹络已经成为与所有⼈都息息相关的⼯具和媒介，个⼈的⼯作、⽣活和娱乐，企业的管理，乃⾄国家的发展和改⾰都⽆处其外。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-12-31</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 46 分钟</span>
       </div>
     </div>
   </section>
@@ -149,6 +204,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">09月</span>
+      <span class="post-date__d">03</span>
+    </div>
     <div class="content">
       <a href="/2023/09/03/firewalld/">
         <h2 class="post-title">包过滤防火墙——firewalld动态防火墙的简单使用</h2>
@@ -158,24 +217,15 @@
             firewalld不要与iptables混用 firewald与iptables区别 iptables 主要是基于接口，来设置规则，从而判断网络的安全性。firewalld 是基于区域，根据不同的区域来设置不同的规则，从而保证网络的安全，与硬件防火墙的设置相类似。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-09-03</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Linux
-                
-                  ，
-                
-            
-
-                防火墙
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Linux/">Linux</a>
+          
+            <a class="tagchip" href="/tags/%E9%98%B2%E7%81%AB%E5%A2%99/">防火墙</a>
+          
         
+        <span class="post-meta-row__read">· 11 分钟</span>
       </div>
     </div>
   </section>
@@ -183,6 +233,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">09月</span>
+      <span class="post-date__d">02</span>
+    </div>
     <div class="content">
       <a href="/2023/09/02/iptables/">
         <h2 class="post-title">包过滤防火墙——iptables静态防火墙的简单使用</h2>
@@ -192,24 +246,15 @@
             防火墙就是堵和通的作用 iptables ：包过滤防火墙，是内核防火墙netfilter的管理工具 核心：四表五链 规则链的分类–五链 在进行路由选择前处理的数据包： PREROUTING 处理流入的数据包： INPUT…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-09-02</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Linux
-                
-                  ，
-                
-            
-
-                防火墙
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Linux/">Linux</a>
+          
+            <a class="tagchip" href="/tags/%E9%98%B2%E7%81%AB%E5%A2%99/">防火墙</a>
+          
         
+        <span class="post-meta-row__read">· 5 分钟</span>
       </div>
     </div>
   </section>
@@ -217,6 +262,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">15</span>
+    </div>
     <div class="content">
       <a href="/2023/07/15/pki/">
         <h2 class="post-title">PKI</h2>
@@ -226,24 +275,15 @@
             概述 1 2 3 4 5 名称：Public Key Infrastructure 公钥基础设施，是目前网络安全建设的基础与核心 作用：通过加密技术和数字签名保证信息的安全 组成：公钥加密技术、数字证书、CA、RA 加密…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-15</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                PKI
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/PKI/">PKI</a>
+          
         
+        <span class="post-meta-row__read">· 2 分钟</span>
       </div>
     </div>
   </section>
@@ -251,6 +291,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">15</span>
+    </div>
     <div class="content">
       <a href="/2023/07/15/windows-domain/">
         <h2 class="post-title">Domain域</h2>
@@ -260,24 +304,15 @@
             Domain 相关概念 1.Domain 2.内网环境： 1 2 1 ）工作组：默认模式，人人平等，不方便管理 2 ）域：人人不平等，集中管理，同一管理 3.&#x3D;&#x3D;域的特点&#x3D;&#x3D;： 1…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-15</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                域
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%9F/">域</a>
+          
         
+        <span class="post-meta-row__read">· 4 分钟</span>
       </div>
     </div>
   </section>
@@ -285,6 +320,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">14</span>
+    </div>
     <div class="content">
       <a href="/2023/07/14/dns-deploy/">
         <h2 class="post-title">DNS部署搭建</h2>
@@ -294,24 +333,15 @@
             Domain Name Service 域名服务 作用：为客户机提供域名解析服务器 域名组成 如” www.sina.com.cn “是一个域名，从严格意义上讲，”sina.com.cn”才被称为域名(全球唯一)，而”www”是主机 名。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-14</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                DNS
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/DNS/">DNS</a>
+          
         
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
@@ -319,6 +349,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">14</span>
+    </div>
     <div class="content">
       <a href="/2023/07/14/file-share-server/">
         <h2 class="post-title">文件共享服务器</h2>
@@ -328,18 +362,13 @@
             cifs协议 通过网络提供文件共享服务，提供文件下载和上传服务（类似于FTP服务器） 创建共享 1 2 3 4 5 1. 在本地登录时，只受NTFS权限的影响 2. 远程登录时，将受共享及NTFS权限的共同影响，且取交集！ 3.
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-14</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
         
+        <span class="post-meta-row__read">· 1 分钟</span>
       </div>
     </div>
   </section>
@@ -347,6 +376,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">14</span>
+    </div>
     <div class="content">
       <a href="/2023/07/14/iis-website/">
         <h2 class="post-title">IIS网站搭建</h2>
@@ -356,24 +389,15 @@
             IIS搭建 打开IIS管理器 地址栏输入 127.0.0.1 出现下面的界面，说明IIS服务已经搭建好了 网站部署 先找到默认文档 添加index.asp 启动父路径 把解压的ok3文件夹 复制粘贴到 wwwroot路径…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-14</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                IIS
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/IIS/">IIS</a>
+          
         
+        <span class="post-meta-row__read">· 1 分钟</span>
       </div>
     </div>
   </section>
@@ -381,6 +405,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">12</span>
+    </div>
     <div class="content">
       <a href="/2023/07/12/dhcp/">
         <h2 class="post-title">DHCP部署与安全</h2>
@@ -390,24 +418,15 @@
             作用 Dynamic Host Configure Protocol）自动分配IP地址 相关概念 地址池&#x2F;作用域：（IP、子网掩码、网关、DNS、租期），DHCP协议端口是 UDP 67&#x2F;68 DHC…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-12</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                DHCP
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/DHCP/">DHCP</a>
+          
         
+        <span class="post-meta-row__read">· 3 分钟</span>
       </div>
     </div>
   </section>
@@ -415,6 +434,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">12</span>
+    </div>
     <div class="content">
       <a href="/2023/07/12/dos-commands/">
         <h2 class="post-title">DOS命令</h2>
@@ -424,24 +447,15 @@
             1 2 3 color --help #查看帮助信息 color 0a #修改背景和字体颜色 cls #清屏命令 文件相关 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-12</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                DOS
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/DOS/">DOS</a>
+          
         
+        <span class="post-meta-row__read">· 10 分钟</span>
       </div>
     </div>
   </section>
@@ -449,6 +463,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">12</span>
+    </div>
     <div class="content">
       <a href="/2023/07/12/ftp-server/">
         <h2 class="post-title">FTP服务器</h2>
@@ -458,24 +476,15 @@
             文件传输协议 端口： ​ tcp 20 21 数据端口 20 控制端口 21 客户端安装FileZilla Client 服务器安装FileZilla Server 创建组 添加用户 练习 答案： 组设置 用户设置 …
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-12</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                FTP
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/FTP/">FTP</a>
+          
         
+        <span class="post-meta-row__read">· 1 分钟</span>
       </div>
     </div>
   </section>
@@ -483,6 +492,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">12</span>
+    </div>
     <div class="content">
       <a href="/2023/07/12/rdp-ftp-bruteforce/">
         <h2 class="post-title">rdp_ftp协议的密码爆破</h2>
@@ -492,24 +505,15 @@
             &#x3D;&#x3D;rdp、ftp协议的密码爆破&#x3D;&#x3D; 远程桌面 rdp协议 3389 文件传输 FTP协议 20 21 攻击方：Kali 测试方：Win7 两台都要在同一网段 密码爆破工具 &#x3D;&#x3D;hydra九头蛇&#x3D;&#x3D;
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-12</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                密码爆破
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/%E5%AF%86%E7%A0%81%E7%88%86%E7%A0%B4/">密码爆破</a>
+          
         
+        <span class="post-meta-row__read">· 1 分钟</span>
       </div>
     </div>
   </section>
@@ -533,6 +537,7 @@
         
       </noscript>
     </div>
+
 
 
   </div>
@@ -598,3 +603,4 @@
 
   </body>
 </html>
+

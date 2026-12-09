@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="" href="/">首页</a>
+      
+        <a class="is-active" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -121,6 +160,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/arbitrary-file-read/">
         <h2 class="post-title">任意文件读取 / 下载</h2>
@@ -130,24 +173,15 @@
             一、概述 1.1 是什么 一些网站提供文件查看或下载功能。如果对用户指定的文件没有限制或限制可被绕过，就可以读取任意文件——源代码、配置文件、系统敏感文件。 任意文件读取和下载本质无区别： 信息都是从服务端流向浏览器 ，差异只在表现形态（页面展示 vs 触发下载行为）。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
@@ -155,6 +189,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/crlf-injection/">
         <h2 class="post-title">CRLF 注入（HTTP 响应拆分）</h2>
@@ -164,24 +202,15 @@
             一、什么是 CRLF CRLF 是 CR（回车， \r ， %0d ）+ LF（换行， \n ， %0a ） 的组合。在 HTTP 协议里，这个组合子是骨架级的角色： 请求行 &#x2F;
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 8 分钟</span>
       </div>
     </div>
   </section>
@@ -189,6 +218,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/csrf/">
         <h2 class="post-title">CSRF 跨站请求伪造</h2>
@@ -198,24 +231,15 @@
             一、基本原理 1.1 是什么 CSRF（Cross-Site Request Forgery，跨站请求伪造），也叫 One Click Attack 或 Session Riding。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 14 分钟</span>
       </div>
     </div>
   </section>
@@ -223,6 +247,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/file-inclusion/">
         <h2 class="post-title">任意文件包含（LFI / RFI）</h2>
@@ -232,24 +260,15 @@
             一、概述 1.1 什么是文件包含 开发者把可复用的函数或代码段写到单个文件里形成”封装”，调用时直接 include ，不用重复编写。 这种调用文件的过程就叫文件包含。 为了让代码更灵活，被包含文件的路径通常设为变量来动态调用。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 11 分钟</span>
       </div>
     </div>
   </section>
@@ -257,6 +276,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/file-upload/">
         <h2 class="post-title">任意文件上传</h2>
@@ -266,24 +289,15 @@
             一、概述 1.1 是什么 文件上传是 Web 应用的必备功能——头像上传、附件分享等。如果服务器配置不当或没有充分过滤，用户可以上传任意文件（恶意脚本、exe 程序等），这就是 任意文件上传漏洞 。通过它获取的网站后门叫 WebShell 。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 13 分钟</span>
       </div>
     </div>
   </section>
@@ -291,6 +305,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/open-redirect/">
         <h2 class="post-title">URL 重定向（开放重定向）</h2>
@@ -300,24 +318,15 @@
             一、是什么 URL 重定向漏洞（Open Redirect），一句话： 网站接受用户输入的链接作为跳转目标，没有或仅做了很弱的校验，导致攻击者可以把用户从正常站点重定向到恶意站点。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 8 分钟</span>
       </div>
     </div>
   </section>
@@ -325,6 +334,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/sql-injection/">
         <h2 class="post-title">SQL 注入</h2>
@@ -334,24 +347,15 @@
             环境： SQLi-Labs | CMS靶场 提取码：xcuw | phpStudy 低版本 一、SQL 注入原理 1.1 是什么 SQL 注入（SQL Injection）——攻击者通过 用户可控参数 中注入 SQL 语法，破坏原有 SQL 结构，达到程序意料之外的结果。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 53 分钟</span>
       </div>
     </div>
   </section>
@@ -359,40 +363,10 @@
 
 
 <section class="post-item">
-    <div class="content">
-      <a href="/2026/06/28/subdomain-takeover-cors-jsonp/">
-        <h2 class="post-title">子域名接管 / CORS 跨域 / JSONP 回调</h2>
-      </a>
-      <a href="/2026/06/28/subdomain-takeover-cors-jsonp/">
-          <div class="post-abstract">
-            一、前置知识：同源策略 同源策略（Same-Origin Policy，SOP）是浏览器核心安全机制——限制来自一个源的文档或脚本与另一个源的资源交互。
-          </div>
-      </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
-        
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
-        
-      </div>
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
     </div>
-  </section>
-
-
-
-<section class="post-item">
     <div class="content">
       <a href="/2026/06/28/ssrf/">
         <h2 class="post-title">SSRF 服务器端请求伪造</h2>
@@ -402,24 +376,15 @@
             一、原理 服务器根据用户提交的 URL 发起 HTTP 请求。典型场景是”百度识图”——你给一个图片 URL，服务器去拉这张图然后做识别。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 16 分钟</span>
       </div>
     </div>
   </section>
@@ -427,6 +392,39 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
+    <div class="content">
+      <a href="/2026/06/28/subdomain-takeover-cors-jsonp/">
+        <h2 class="post-title">子域名接管 / CORS 跨域 / JSONP 回调</h2>
+      </a>
+      <a href="/2026/06/28/subdomain-takeover-cors-jsonp/">
+          <div class="post-abstract">
+            一、前置知识：同源策略 同源策略（Same-Origin Policy，SOP）是浏览器核心安全机制——限制来自一个源的文档或脚本与另一个源的资源交互。
+          </div>
+      </a>
+      <div class="post-meta-row">
+        
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
+        
+        <span class="post-meta-row__read">· 9 分钟</span>
+      </div>
+    </div>
+  </section>
+
+
+
+<section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/weak-password/">
         <h2 class="post-title">弱口令</h2>
@@ -436,24 +434,15 @@
             一、概述 弱口令（Weak Password）没有严格定义——凡是 容易被猜解或能被工具快速破解的口令 都是弱口令。 两个主要成因： 管理员安全意识不足，用了简单密码 平台默认初始密码，部署后没改 弱口令危害极大——不需要 0day，不需要复杂利用链，猜对了就直接拿权限。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 3 分钟</span>
       </div>
     </div>
   </section>
@@ -477,6 +466,7 @@
         
       </noscript>
     </div>
+
 
 
 </div>

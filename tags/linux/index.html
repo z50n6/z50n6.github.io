@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="" href="/">首页</a>
+      
+        <a class="is-active" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -121,6 +160,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">11月</span>
+      <span class="post-date__d">05</span>
+    </div>
     <div class="content">
       <a href="/2025/11/05/linux-intrusion-response/">
         <h2 class="post-title">Linux 入侵排查</h2>
@@ -130,24 +173,15 @@
             0、应急响应流程 当企业发生黑客入侵、系统崩溃或其它影响业务正常运行的安全事件时，急需第一时间进行处理，使企业的网络信息系统在最短时间内恢复正常工作，进一步查找入侵来源，还原入侵事故过程，同时给出解决方案与防范措施，为企业挽回或减少经济损失。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2025-11-05</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Linux
-                
-                  ，
-                
-            
-
-                应急响应
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Linux/">Linux</a>
+          
+            <a class="tagchip" href="/tags/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/">应急响应</a>
+          
         
+        <span class="post-meta-row__read">· 81 分钟</span>
       </div>
     </div>
   </section>
@@ -155,6 +189,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">01月</span>
+      <span class="post-date__d">21</span>
+    </div>
     <div class="content">
       <a href="/2025/01/21/linux-basic-commands/">
         <h2 class="post-title">Linux基本命令</h2>
@@ -164,24 +202,15 @@
             1、Linux目录介绍 小技巧 ctrl+shift+&#x3D;放大终端窗口的字体显示 ctrl+ - 缩小终端窗口的字体显示 ctrl +u 清除光标前的内容 1 2 3 4 5 6 7 8 9 10 11 12 1…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2025-01-21</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Linux
-                
-                  ，
-                
-            
-
-                基础命令
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Linux/">Linux</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E5%91%BD%E4%BB%A4/">基础命令</a>
+          
         
+        <span class="post-meta-row__read">· 43 分钟</span>
       </div>
     </div>
   </section>
@@ -189,6 +218,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">01月</span>
+      <span class="post-date__d">21</span>
+    </div>
     <div class="content">
       <a href="/2025/01/21/vim-usage/">
         <h2 class="post-title">vim使用</h2>
@@ -198,24 +231,15 @@
             初识VIM 1. vim 模式 主要的 4 种模式： Normal 模式：默认进⼊的模式，也是最常⽤的模式 Insert 模式：插⼊模式，像正常的⽂本编辑器⼀样输⼊ Command 模式：命令模式，在底部输⼊命令 Vis…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2025-01-21</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Linux
-                
-                  ，
-                
-            
-
-                vim
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Linux/">Linux</a>
+          
+            <a class="tagchip" href="/tags/vim/">vim</a>
+          
         
+        <span class="post-meta-row__read">· 15 分钟</span>
       </div>
     </div>
   </section>
@@ -223,6 +247,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">09月</span>
+      <span class="post-date__d">03</span>
+    </div>
     <div class="content">
       <a href="/2023/09/03/firewalld/">
         <h2 class="post-title">包过滤防火墙——firewalld动态防火墙的简单使用</h2>
@@ -232,24 +260,15 @@
             firewalld不要与iptables混用 firewald与iptables区别 iptables 主要是基于接口，来设置规则，从而判断网络的安全性。firewalld 是基于区域，根据不同的区域来设置不同的规则，从而保证网络的安全，与硬件防火墙的设置相类似。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-09-03</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Linux
-                
-                  ，
-                
-            
-
-                防火墙
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Linux/">Linux</a>
+          
+            <a class="tagchip" href="/tags/%E9%98%B2%E7%81%AB%E5%A2%99/">防火墙</a>
+          
         
+        <span class="post-meta-row__read">· 11 分钟</span>
       </div>
     </div>
   </section>
@@ -257,6 +276,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">09月</span>
+      <span class="post-date__d">02</span>
+    </div>
     <div class="content">
       <a href="/2023/09/02/iptables/">
         <h2 class="post-title">包过滤防火墙——iptables静态防火墙的简单使用</h2>
@@ -266,30 +289,22 @@
             防火墙就是堵和通的作用 iptables ：包过滤防火墙，是内核防火墙netfilter的管理工具 核心：四表五链 规则链的分类–五链 在进行路由选择前处理的数据包： PREROUTING 处理流入的数据包： INPUT…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-09-02</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Linux
-                
-                  ，
-                
-            
-
-                防火墙
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Linux/">Linux</a>
+          
+            <a class="tagchip" href="/tags/%E9%98%B2%E7%81%AB%E5%A2%99/">防火墙</a>
+          
         
+        <span class="post-meta-row__read">· 5 分钟</span>
       </div>
     </div>
   </section>
 
 
 </div>
+
 
 
 

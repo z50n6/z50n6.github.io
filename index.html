@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="is-active" href="/">首页</a>
+      
+        <a class="" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -109,12 +148,37 @@
   <div class="content-container">
 
     
+    <section class="hero">
+      <h1 class="hero__title">
+        
+          写点东西，<br><span class="hero__em">把踩过的坑留下来。</span>
+        
+      </h1>
+      
+        <p class="hero__desc">一个安服从业者的个人 wiki——记录渗透测试、应急响应和漏洞分析中的踩坑与思考。</p>
+      
+      <div class="hero__stats">
+        <span>56 篇</span>
+        <span>5 个分类</span>
+        <span>35 个标签</span>
+        <span>最近更新 2026.12.09</span>
+      </div>
+      
+        <div class="hero__note"><i class="dot"></i>写点东西，保持思考 · 安全学习之路</div>
+      
+    </section>
+
+    
 
 
 <div class="post-list">
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">12月</span>
+      <span class="post-date__d">09</span>
+    </div>
     <div class="content">
       <a href="/2026/12/09/build-security-agent-on-existing-harness/">
         <h2 class="post-title">引擎之外：安全 Agent 该造在哪一层</h2>
@@ -124,30 +188,17 @@
             这一年看了不少安全 Agent 项目，也自己上手搭过。到最后收敛下来的判断只有一句： 别自己写 Agent 引擎，拿 Pi 或 DSH 这类现成 harness 当底座，把力气全花在它上面那一层。 这话在 2025 年说，多半没人听。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-12-09</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                渗透测试
-                
-                  ，
-                
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                Agent
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">渗透测试</a>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/Agent/">Agent</a>
+          
         
+        <span class="post-meta-row__read">· 15 分钟</span>
       </div>
     </div>
   </section>
@@ -155,6 +206,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">12月</span>
+      <span class="post-date__d">09</span>
+    </div>
     <div class="content">
       <a href="/tools-extension/">
         <h2 class="post-title">工具是手的延长</h2>
@@ -164,30 +219,17 @@
             工具的更替，很少是因为喜新。多数时候是手上这一件，够不到下一步要伸的地方。 这一年我换了五次。Claude Code、Codex、Hermes、ARTEX，还有在 pi 底座上自己搭的那一次尝试。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-12-09</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                自动化渗透
-                
-                  ，
-                
-            
-
-                agent
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B8%97%E9%80%8F/">自动化渗透</a>
+          
+            <a class="tagchip" href="/tags/agent/">agent</a>
+          
         
+        <span class="post-meta-row__read">· 16 分钟</span>
       </div>
     </div>
   </section>
@@ -195,6 +237,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">09月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/09/28/pi-coding-agent-windows-setup/">
         <h2 class="post-title">Pi Coding Agent Windows 原生环境配置指南</h2>
@@ -204,24 +250,15 @@
             这套配置不碰插件开发，也不讲 Pi 的核心机制，只解决一件事： 把 Pi 装在 Windows 原生环境（而不是 WSL2）之后，怎么让它别在 bash 上栽跟头 。 前置依赖四个工具，缺一个后面的配置都白搭： 工具 用途 ripgrep （ rg ） 文件内容 &#x2F;
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-09-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                Pi Coding Agent
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/Pi-Coding-Agent/">Pi Coding Agent</a>
+          
         
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
@@ -229,6 +266,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">08月</span>
+      <span class="post-date__d">13</span>
+    </div>
     <div class="content">
       <a href="/2026/08/13/zi-dong-hua-shen-tou-claudecode/">
         <h2 class="post-title">用 Claude Code 配置自动化渗透测试</h2>
@@ -238,24 +279,15 @@
             一、环境准备 系统：Kali Linux（工具链齐全；Windows 缺工具，效果打折）。 安装 Claude Code： curl -fsSL https://claude.ai/install.sh | bash ，大陆网络需要全局代理。 打 ClawGod 补丁解除限制；
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-08-13</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                自动化渗透
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B8%97%E9%80%8F/">自动化渗透</a>
+          
         
+        <span class="post-meta-row__read">· 30 分钟</span>
       </div>
     </div>
   </section>
@@ -263,6 +295,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">08月</span>
+      <span class="post-date__d">09</span>
+    </div>
     <div class="content">
       <a href="/2026/08/09/windows-intrusion-response/">
         <h2 class="post-title">Windows 入侵排查</h2>
@@ -272,24 +308,15 @@
             0、前言 应急响应事件分类： Web 入侵：网页挂马、主页篡改、Webshell 系统入侵：病毒木马、勒索软件、远控后门 网络攻击：DDoS 攻击、DNS 劫持、ARP 欺骗 排查流程： 排查顺序建议（拿到服务器先按这个…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-08-09</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                应急响应
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/">应急响应</a>
+          
         
+        <span class="post-meta-row__read">· 34 分钟</span>
       </div>
     </div>
   </section>
@@ -297,6 +324,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/arbitrary-file-read/">
         <h2 class="post-title">任意文件读取 / 下载</h2>
@@ -306,24 +337,15 @@
             一、概述 1.1 是什么 一些网站提供文件查看或下载功能。如果对用户指定的文件没有限制或限制可被绕过，就可以读取任意文件——源代码、配置文件、系统敏感文件。 任意文件读取和下载本质无区别： 信息都是从服务端流向浏览器 ，差异只在表现形态（页面展示 vs 触发下载行为）。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
@@ -331,6 +353,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/crlf-injection/">
         <h2 class="post-title">CRLF 注入（HTTP 响应拆分）</h2>
@@ -340,24 +366,15 @@
             一、什么是 CRLF CRLF 是 CR（回车， \r ， %0d ）+ LF（换行， \n ， %0a ） 的组合。在 HTTP 协议里，这个组合子是骨架级的角色： 请求行 &#x2F;
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 8 分钟</span>
       </div>
     </div>
   </section>
@@ -365,6 +382,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/csrf/">
         <h2 class="post-title">CSRF 跨站请求伪造</h2>
@@ -374,24 +395,15 @@
             一、基本原理 1.1 是什么 CSRF（Cross-Site Request Forgery，跨站请求伪造），也叫 One Click Attack 或 Session Riding。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 14 分钟</span>
       </div>
     </div>
   </section>
@@ -399,6 +411,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/file-inclusion/">
         <h2 class="post-title">任意文件包含（LFI / RFI）</h2>
@@ -408,24 +424,15 @@
             一、概述 1.1 什么是文件包含 开发者把可复用的函数或代码段写到单个文件里形成”封装”，调用时直接 include ，不用重复编写。 这种调用文件的过程就叫文件包含。 为了让代码更灵活，被包含文件的路径通常设为变量来动态调用。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 11 分钟</span>
       </div>
     </div>
   </section>
@@ -433,6 +440,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/file-upload/">
         <h2 class="post-title">任意文件上传</h2>
@@ -442,24 +453,15 @@
             一、概述 1.1 是什么 文件上传是 Web 应用的必备功能——头像上传、附件分享等。如果服务器配置不当或没有充分过滤，用户可以上传任意文件（恶意脚本、exe 程序等），这就是 任意文件上传漏洞 。通过它获取的网站后门叫 WebShell 。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 13 分钟</span>
       </div>
     </div>
   </section>
@@ -467,6 +469,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/open-redirect/">
         <h2 class="post-title">URL 重定向（开放重定向）</h2>
@@ -476,24 +482,15 @@
             一、是什么 URL 重定向漏洞（Open Redirect），一句话： 网站接受用户输入的链接作为跳转目标，没有或仅做了很弱的校验，导致攻击者可以把用户从正常站点重定向到恶意站点。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 8 分钟</span>
       </div>
     </div>
   </section>
@@ -501,6 +498,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">06月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/06/28/sql-injection/">
         <h2 class="post-title">SQL 注入</h2>
@@ -510,24 +511,15 @@
             环境： SQLi-Labs | CMS靶场 提取码：xcuw | phpStudy 低版本 一、SQL 注入原理 1.1 是什么 SQL 注入（SQL Injection）——攻击者通过 用户可控参数 中注入 SQL 语法，破坏原有 SQL 结构，达到程序意料之外的结果。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-06-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                WEB渗透
-                
-                  ，
-                
-            
-
-                基础漏洞
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
         
+        <span class="post-meta-row__read">· 53 分钟</span>
       </div>
     </div>
   </section>
@@ -551,6 +543,7 @@
         
       </noscript>
     </div>
+
 
 
   </div>
@@ -616,3 +609,4 @@
 
   </body>
 </html>
+

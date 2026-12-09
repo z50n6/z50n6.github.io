@@ -59,9 +59,23 @@ rdp、ftp协议的密码爆">
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="" href="/">首页</a>
+      
+        <a class="" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -71,6 +85,15 @@ rdp、ftp协议的密码爆">
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -94,6 +117,22 @@ rdp、ftp协议的密码爆">
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -135,7 +174,7 @@ rdp、ftp协议的密码爆">
   <div class="content-container">
     <div class="post-detail">
       
-      <h2 class="post-title">Windows基础总览</h2>
+      <h1 class="post-title">Windows基础总览</h1>
       <div class="post-info post-detail-info">
         <span><i class="icon icon-calendar-outline"></i> 2025-01-21</span>
         
@@ -189,10 +228,10 @@ rdp、ftp协议的密码爆">
 
     
       <div class="next-post">
-        <a class="purple-link" href="/2025/01/21/web-vuln-overview/">
+        <a class="purple-link" href="/2024/09/19/burp-misc-packages/">
           <h3 class="post-title">
             
-            下一篇：基础漏洞
+            下一篇：一站式解决Burp杂包问题
           </h3>
         </a>
       </div>

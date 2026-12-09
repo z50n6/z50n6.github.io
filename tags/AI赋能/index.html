@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="" href="/">首页</a>
+      
+        <a class="is-active" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -121,6 +160,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">12月</span>
+      <span class="post-date__d">09</span>
+    </div>
     <div class="content">
       <a href="/2026/12/09/build-security-agent-on-existing-harness/">
         <h2 class="post-title">引擎之外：安全 Agent 该造在哪一层</h2>
@@ -130,30 +173,17 @@
             这一年看了不少安全 Agent 项目，也自己上手搭过。到最后收敛下来的判断只有一句： 别自己写 Agent 引擎，拿 Pi 或 DSH 这类现成 harness 当底座，把力气全花在它上面那一层。 这话在 2025 年说，多半没人听。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-12-09</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                渗透测试
-                
-                  ，
-                
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                Agent
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">渗透测试</a>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/Agent/">Agent</a>
+          
         
+        <span class="post-meta-row__read">· 15 分钟</span>
       </div>
     </div>
   </section>
@@ -161,6 +191,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">12月</span>
+      <span class="post-date__d">09</span>
+    </div>
     <div class="content">
       <a href="/tools-extension/">
         <h2 class="post-title">工具是手的延长</h2>
@@ -170,30 +204,17 @@
             工具的更替，很少是因为喜新。多数时候是手上这一件，够不到下一步要伸的地方。 这一年我换了五次。Claude Code、Codex、Hermes、ARTEX，还有在 pi 底座上自己搭的那一次尝试。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-12-09</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                自动化渗透
-                
-                  ，
-                
-            
-
-                agent
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B8%97%E9%80%8F/">自动化渗透</a>
+          
+            <a class="tagchip" href="/tags/agent/">agent</a>
+          
         
+        <span class="post-meta-row__read">· 16 分钟</span>
       </div>
     </div>
   </section>
@@ -201,6 +222,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">09月</span>
+      <span class="post-date__d">28</span>
+    </div>
     <div class="content">
       <a href="/2026/09/28/pi-coding-agent-windows-setup/">
         <h2 class="post-title">Pi Coding Agent Windows 原生环境配置指南</h2>
@@ -210,24 +235,15 @@
             这套配置不碰插件开发，也不讲 Pi 的核心机制，只解决一件事： 把 Pi 装在 Windows 原生环境（而不是 WSL2）之后，怎么让它别在 bash 上栽跟头 。 前置依赖四个工具，缺一个后面的配置都白搭： 工具 用途 ripgrep （ rg ） 文件内容 &#x2F;
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-09-28</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                Pi Coding Agent
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/Pi-Coding-Agent/">Pi Coding Agent</a>
+          
         
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
@@ -235,6 +251,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">08月</span>
+      <span class="post-date__d">13</span>
+    </div>
     <div class="content">
       <a href="/2026/08/13/zi-dong-hua-shen-tou-claudecode/">
         <h2 class="post-title">用 Claude Code 配置自动化渗透测试</h2>
@@ -244,24 +264,15 @@
             一、环境准备 系统：Kali Linux（工具链齐全；Windows 缺工具，效果打折）。 安装 Claude Code： curl -fsSL https://claude.ai/install.sh | bash ，大陆网络需要全局代理。 打 ClawGod 补丁解除限制；
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-08-13</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                自动化渗透
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B8%97%E9%80%8F/">自动化渗透</a>
+          
         
+        <span class="post-meta-row__read">· 30 分钟</span>
       </div>
     </div>
   </section>
@@ -269,6 +280,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">04月</span>
+      <span class="post-date__d">02</span>
+    </div>
     <div class="content">
       <a href="/2026/04/02/ren-ren-du-neng-cheng-wei-dai-ma-shen-ji-zhuan-jia/">
         <h2 class="post-title">人人都能成为代码审计专家</h2>
@@ -278,30 +293,22 @@
             本文以 Cursor 为例进行演示（Trae 的 Solo 模式同样适用）。 一、整体工作流程 阶段 1 ：调用 code-audit Skill，生成审计初稿。 阶段 2 ：调用 Yakit MCP 接口，进行漏洞二次实战验证。 阶段 3 ：迭代修正并交付最终报告，实现零误报。
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2026-04-02</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                AI赋能
-                
-                  ，
-                
-            
-
-                代码审计
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/AI%E8%B5%8B%E8%83%BD/">AI赋能</a>
+          
+            <a class="tagchip" href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/">代码审计</a>
+          
         
+        <span class="post-meta-row__read">· 3 分钟</span>
       </div>
     </div>
   </section>
 
 
 </div>
+
 
 
 

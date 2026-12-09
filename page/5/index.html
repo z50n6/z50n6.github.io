@@ -33,9 +33,23 @@
       
       
       <a href="https://z50n6.github.io" class="no-avatar">
-        <h1 class="site-title">54ury</h1>
+        <span class="site-title">54ury</span>
       </a>
     </div>
+    
+    <nav class="hd-nav" aria-label="主导航">
+      
+        <a class="is-active" href="/">首页</a>
+      
+        <a class="" href="/tags/">标签</a>
+      
+        <a class="" href="/categories/">分类</a>
+      
+        <a class="" href="/archives/">归档</a>
+      
+        <a class="" href="/about/">关于</a>
+      
+    </nav>
     
     
     <div class="site-marquee" aria-hidden="true">
@@ -45,6 +59,15 @@
     </div>
     
     <div class="right">
+        
+        <button type="button" class="hd-search" id="hd-search" aria-label="搜索文章" title="搜索（⌘K / Ctrl+K）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <span>搜索</span>
+          <kbd>⌘K</kbd>
+        </button>
         
         <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -68,6 +91,22 @@
     btn.addEventListener('click', function () {
       var isDark = document.documentElement.classList.toggle('dark');
       try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+
+  // 顶栏搜索：代理主题搜索弹窗（按钮由 main.js 动态创建，点击时再查）
+  (function () {
+    var open = function () {
+      var floatBtn = document.getElementById('search-float-btn');
+      if (floatBtn) floatBtn.click();
+    };
+    var trigger = document.getElementById('hd-search');
+    if (trigger) trigger.addEventListener('click', open);
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        open();
+      }
     });
   })();
 </script>
@@ -109,12 +148,37 @@
   <div class="content-container">
 
     
+    <section class="hero">
+      <h1 class="hero__title">
+        
+          写点东西，<br><span class="hero__em">把踩过的坑留下来。</span>
+        
+      </h1>
+      
+        <p class="hero__desc">一个安服从业者的个人 wiki——记录渗透测试、应急响应和漏洞分析中的踩坑与思考。</p>
+      
+      <div class="hero__stats">
+        <span>56 篇</span>
+        <span>5 个分类</span>
+        <span>35 个标签</span>
+        <span>最近更新 2026.12.09</span>
+      </div>
+      
+        <div class="hero__note"><i class="dot"></i>写点东西，保持思考 · 安全学习之路</div>
+      
+    </section>
+
+    
 
 
 <div class="post-list">
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">10</span>
+    </div>
     <div class="content">
       <a href="/2023/07/10/ip-details/">
         <h2 class="post-title">IP详解</h2>
@@ -124,24 +188,15 @@
             IP地址介绍bilibili 一、简单局域网的构成 局域网：一般称为内网 简单内网的构成：交换机，网线，PC 交换机：用来组建内网的局域网的设备 二、IP地址 IP地址就是一个唯一标识，是一段网络编码（二进制），由32位…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-10</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                网络
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/%E7%BD%91%E7%BB%9C/">网络</a>
+          
         
+        <span class="post-meta-row__read">· 17 分钟</span>
       </div>
     </div>
   </section>
@@ -149,6 +204,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">10</span>
+    </div>
     <div class="content">
       <a href="/2023/07/10/ntfs-permissions/">
         <h2 class="post-title">NTFS权限</h2>
@@ -158,24 +217,15 @@
             通过设置NTFS权限，实现不同的用户访问不同的权限 分配了正确的访问权限后，用户才能访问其资源 设置权限 防止资源被篡改，删除 文件系统 即在外部存储设备上组织文件的方法 常见的文件系统： 1 2 3 FAT windo…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-10</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                NTFS
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/NTFS/">NTFS</a>
+          
         
+        <span class="post-meta-row__read">· 3 分钟</span>
       </div>
     </div>
   </section>
@@ -183,6 +233,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">08</span>
+    </div>
     <div class="content">
       <a href="/2023/07/08/arp-attack/">
         <h2 class="post-title">ARP断网攻击</h2>
@@ -192,24 +246,15 @@
             &#x3D;&#x3D;ARP断网攻击&#x3D;&#x3D; 攻击 1 2 PC1的IP地址 10.9 .136 .222 PC2的IP地址 10.9 .136 .55 1 2 在局域网里通信 需要有IP地址和MAC地…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-08</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                ARP
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/ARP/">ARP</a>
+          
         
+        <span class="post-meta-row__read">· 3 分钟</span>
       </div>
     </div>
   </section>
@@ -217,6 +262,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">08</span>
+    </div>
     <div class="content">
       <a href="/2023/07/08/sam-crack/">
         <h2 class="post-title">SAM文件破解</h2>
@@ -226,24 +275,15 @@
             &#x3D;&#x3D;SAM文件破解&#x3D;&#x3D; win7 在对方不知情，不知道对方密码的情况下，破解密码 以Win7为例 步骤 使用 kali-live镜像（ U盘版本），直接插入他人电脑就可直接运行 模…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-08</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                SAM
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/SAM/">SAM</a>
+          
         
+        <span class="post-meta-row__read">· 39 分钟</span>
       </div>
     </div>
   </section>
@@ -251,6 +291,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">08</span>
+    </div>
     <div class="content">
       <a href="/2023/07/08/windows-users-groups/">
         <h2 class="post-title">用户与组</h2>
@@ -260,18 +304,13 @@
             用户 每个用户有自己唯一的SID（安全标识符） 1 2 # 查看用户ID值 whoami /user 1 2 3 4 5 6 7 用户ID值是不断往上累加，不会占用之前用户的ID值 # 例如 创建一个 zs用户，ID值为…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-08</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
         
+        <span class="post-meta-row__read">· 4 分钟</span>
       </div>
     </div>
   </section>
@@ -279,6 +318,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">06</span>
+    </div>
     <div class="content">
       <a href="/2023/07/06/batch-script/">
         <h2 class="post-title">批处理</h2>
@@ -288,24 +331,15 @@
             … 批处理是windows里的脚本，可以自动批量运行脚本里的多个指令 后缀： .bat 1 2 批处理作用： 自上而下成批的处理每一条指令，直到执行到最后一条 初试牛刀 新建一个记事本，后缀改为bat，然后右键点击编辑，…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-06</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                批处理
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/%E6%89%B9%E5%A4%84%E7%90%86/">批处理</a>
+          
         
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
@@ -313,6 +347,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">05</span>
+    </div>
     <div class="content">
       <a href="/2023/07/05/disk-array-2008/">
         <h2 class="post-title">2008做磁盘阵列</h2>
@@ -322,24 +360,15 @@
             添加三块20G的硬盘 我的电脑右键属性，点击存储，点击磁盘管理 三块硬盘都右键联机 三块硬盘都右键初始化，会自动选择三块硬盘，点击确定 让三块硬盘组成磁盘阵列 点击一块未分配的硬盘 点击下一步 最后得到一个40G的E盘…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-05</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                磁盘阵列
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/%E7%A3%81%E7%9B%98%E9%98%B5%E5%88%97/">磁盘阵列</a>
+          
         
+        <span class="post-meta-row__read">· 1 分钟</span>
       </div>
     </div>
   </section>
@@ -347,6 +376,10 @@
 
 
 <section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">04</span>
+    </div>
     <div class="content">
       <a href="/2023/07/04/vm-install/">
         <h2 class="post-title">虚拟机安装及破解</h2>
@@ -356,24 +389,15 @@
             1 2 速度： CPU&gt;内存&gt;硬盘 1 内存可保存数据，但是断电数据消失 server2008 1、安装 选择镜像 2、启动 点击下一步，点击现在安装 选择&#x3D;&#x3D;安全安装&#x3D;&#x3…
           </div>
       </a>
-      <div class="post-info">
-        <span><i class="icon icon-calendar-outline"></i> 2023-07-04</span>
+      <div class="post-meta-row">
         
-          <span>
-            <i class="icon icon-pricetags-outline"></i>
-            
-
-                Windows
-                
-                  ，
-                
-            
-
-                虚拟机
-                
-            
-          </span>
+          
+            <a class="tagchip" href="/tags/Windows/">Windows</a>
+          
+            <a class="tagchip" href="/tags/%E8%99%9A%E6%8B%9F%E6%9C%BA/">虚拟机</a>
+          
         
+        <span class="post-meta-row__read">· 6 分钟</span>
       </div>
     </div>
   </section>
@@ -395,6 +419,7 @@
         
       </noscript>
     </div>
+
 
 
   </div>
@@ -460,3 +485,4 @@
 
   </body>
 </html>
+
