@@ -445,19 +445,17 @@
     <category term="渗透测试" scheme="https://z50n6.github.io/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/"/>
     <category term="漏洞挖掘" scheme="https://z50n6.github.io/tags/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98/"/>
     <content>
-      <![CDATA[<blockquote><p>一句话总结：<strong><mark style="background:#ff4d4f">平行越权改ID，垂直越权改鉴权。</mark></strong></p></blockquote><h2 id="核心区分"><a href="#核心区分" class="headerlink" title="核心区分"></a>核心区分</h2><div class="table-scroll"><table><thead><tr><th>漏洞类型</th><th>操作方式</th><th>本质</th></tr></thead><tbody><tr><td><strong>平行越权</strong></td><td>替换请求中的<strong>资源ID</strong>（如 <code>userId</code>、<code>orderId</code>）</td><td>用 A 的身份，访问 B 的数据</td></tr><tr><td><strong>垂直越权</strong></td><td>替换请求中的<strong>鉴权凭证</strong>（如 <code>Cookie</code>、<code>Token</code>）</td><td>用低权限身份，执行高权限操作</td></tr></tbody></table></div><h2 id="常见误区"><a href="#常见误区" class="headerlink" title="常见误区"></a>常见误区</h2><blockquote><p><strong>问：</strong> 平行越权测试中，把 A 账号的鉴权字段换成 B 账号的鉴权字段，成功查出了 B 账号的数据，这算不算平行越权？</p></blockquote><blockquote><p><strong>答：不算。</strong> 你把鉴权字段都换了，本质上已经不是”平行”了——你相当于直接”变成”了 B 账号，拿 B 的身份看 B 的数据，这属于<strong>登录态接管</strong>，不是越权。</p><p><strong>真正的平行越权</strong>是：保持 A 账号的鉴权字段不变，只把请求中的<strong>资源标识ID</strong>（如 <code>userId=123</code> → <code>userId=456</code>）换成 B 的，却成功查到了 B 的数据——这时候你<strong>以 A 的身份看到了 B 的数据</strong>，这才是平行越权。</p><p><strong>一句话记忆：鉴权不变只换ID → 平行越权；鉴权也换了 → 那是换号登录，不是越权。</strong></p></blockquote>]]>
+      <![CDATA[<blockquote><p>一句话总结：<mark style="background:#ff4d4f;color:#fff">平行越权看资源归属，垂直越权看操作权限。</mark></p></blockquote><p>两者共同点：<strong>身份不动</strong>。平行越权换的是「资源」，垂直越权换的是「接口」。</p><h2 id="核心区分"><a href="#核心区分" class="headerlink" title="核心区分"></a>核心区分</h2><div class="table-scroll"><table><thead><tr><th>漏洞类型</th><th>核心测试方式</th><th>判据</th></tr></thead><tbody><tr><td><strong>平行越权</strong>（水平越权）</td><td>保持身份凭证不变，修改资源 ID（如 <code>userId</code>、<code>orderId</code>），尝试访问其他同级用户的资源</td><td>请求者是合法 A，资源归属 B</td></tr><tr><td><strong>垂直越权</strong></td><td>保持低权限身份不变，尝试执行高权限操作（<code>/admin/*</code>、审批、导出、删除）</td><td>请求者是合法低权限用户，功能要求高权限</td></tr></tbody></table></div><h2 id="测试判断原则"><a href="#测试判断原则" class="headerlink" title="测试判断原则"></a>测试判断原则</h2><ul><li>身份不变，访问其他用户的数据 → <strong>水平越权</strong></li><li>身份不变，执行超出自身权限的操作 → <strong>垂直越权</strong></li><li>使用其他账号的合法凭证访问该账号资源 → <strong>正常身份访问，不构成越权证据</strong></li><li>未经授权获取或伪造其他账号凭证 → 应进一步分析<strong>认证绕过、会话劫持</strong>或<strong>账号接管</strong></li></ul><h2 id="常见误区"><a href="#常见误区" class="headerlink" title="常见误区"></a>常见误区</h2><blockquote><p><strong>问：</strong> 平行越权测试中，把 A 账号的鉴权字段换成 B 账号的鉴权字段，成功查出了 B 账号的数据，这算不算平行越权？</p></blockquote><blockquote><p><strong>答：不算。</strong> 你把凭证换成了 B 的，服务端看到的就是合法 B 本人，访问控制压根没被绕过——你相当于直接”变成”了 B，拿 B 的身份看 B 的数据，这属于<strong>会话劫持（账号接管）</strong>，不是越权。</p><p><strong>真正的平行越权</strong>是：保持 A 账号的凭证不变，只把请求中的<strong>资源标识 ID</strong>（如 <code>userId=123</code> → <code>userId=456</code>）换成 B 的，却成功查到了 B 的数据——这时候你<strong>以 A 的身份看到了 B 的数据</strong>，才是平行越权。</p><p><strong>一句话记忆：凭证不变只换 ID → 平行越权；把自己的凭证换成别人的 → 那是换号登录，不是越权。</strong></p></blockquote><h2 id="实践补充"><a href="#实践补充" class="headerlink" title="实践补充"></a>实践补充</h2><ul><li>同一接口要分别验证<strong>读、写、删</strong>：越权改（改别人密码、改订单状态）和越权删，危害通常大于越权读。</li><li>不带任何凭证直接访问内部接口，属于<strong>未授权访问</strong>，与越权分开记录。</li><li>改<strong>自己</strong>凭证里的权限声明（JWT 未验签、<code>role</code>&#x2F;<code>isAdmin</code> 被服务端直接信任）属于<strong>参数篡改型越权</strong>，不是换号登录。</li></ul>]]>
     </content>
     <id>https://z50n6.github.io/2023/07/17/authz-misconceptions/</id>
     <link href="https://z50n6.github.io/2023/07/17/authz-misconceptions/"/>
     <published>2023-07-17T04:00:00.000Z</published>
     <summary>
       <![CDATA[<blockquote>
-<p>一句话总结：<strong><mark style="background:#ff4d4f">平行越权改ID，垂直越权改鉴权。</mark></strong></p>
-</blockquote>
-<h2 id="核心区分"><a href="#核心区分"]]>
+<p>一句话总结：<mark]]>
     </summary>
     <title>越权误区</title>
-    <updated>2026-12-09T08:52:11.007Z</updated>
+    <updated>2026-12-09T09:07:31.318Z</updated>
   </entry>
   <entry>
     <author>
