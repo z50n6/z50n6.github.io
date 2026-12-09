@@ -9,14 +9,14 @@
 
 <meta charset="utf-8" >
 
-<title>基于现成 Harness 做安全 Agent：不重写引擎，只写领域层</title>
-<meta name="keywords" content="基于现成 Harness 做安全 Agent：不重写引擎，只写领域层, 安全,渗透测试,应急响应,漏洞分析,安全运维">
+<title>引擎之外：安全 Agent 该造在哪一层</title>
+<meta name="keywords" content="引擎之外：安全 Agent 该造在哪一层, 安全,渗透测试,应急响应,漏洞分析,安全运维">
 <meta name="description" content="这一年看了不少安全 Agent 项目，也自己上手搭过。到最后收敛下来的判断只有一句：别自己写 Agent 引擎，拿 Pi 或 DSH 这类现成 harness 当底座，把力气全花在它上面那一层。
 这话在 2025 年说，多半没人听。那会儿模">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:title" content="基于现成 Harness 做安全 Agent：不重写引擎，只写领域层">
+<meta property="og:title" content="引擎之外：安全 Agent 该造在哪一层">
 <meta property="og:description" content="这一年看了不少安全 Agent 项目，也自己上手搭过。到最后收敛下来的判断只有一句：别自己写 Agent 引擎，拿 Pi 或 DSH 这类现成 harness 当底座，把力气全花在它上面那一层。
 这话在 2025 年说，多半没人听。那会儿模">
 
@@ -111,12 +111,19 @@
   <div class="content-container">
     <div class="post-detail">
       
-      <h2 class="post-title">基于现成 Harness 做安全 Agent：不重写引擎，只写领域层</h2>
+      <h2 class="post-title">引擎之外：安全 Agent 该造在哪一层</h2>
       <div class="post-info post-detail-info">
         <span><i class="icon icon-calendar-outline"></i> 2026-12-09</span>
         
           <span>
           <i class="icon icon-pricetags-outline"></i>
+            
+              <a href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">
+              渗透测试
+                
+                  ，
+                
+              </a>
             
               <a href="/tags/AI%E8%B5%8B%E8%83%BD/">
               AI赋能
@@ -127,13 +134,6 @@
             
               <a href="/tags/Agent/">
               Agent
-                
-                  ，
-                
-              </a>
-            
-              <a href="/tags/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95/">
-              渗透测试
                 
               </a>
             
@@ -147,6 +147,13 @@
 <p><font color="#d35400"><b>模型决定上限，harness 决定这个上限怎么兑现。</b></font>搞清楚这句话，后面所有取舍都顺了。</p>
 <span id="more"></span>
 
+<h2 id="〇、这条路是怎么走过来的"><a href="#〇、这条路是怎么走过来的" class="headerlink" title="〇、这条路是怎么走过来的"></a>〇、这条路是怎么走过来的</h2><p>回头看这一年，我的做法换了四次。每一次都不是因为上一套坏了，而是因为它开始不够用。</p>
+<p>年初是 Claude Code 加 Skill 加 MCP。用 MCP 把 Burp 和 Yakit 挂上来，让它直接读历史流量、按规则从几千个包里捞可疑请求。那阵子最爽的是「我看一屏，它看一遍」。但它始终是外挂：每次开局都要重新解释一遍我是谁、目标在哪、什么不能碰；上下文一满，前面排除过的东西全忘，转头重打一遍。</p>
+<p>年中换了 Hermes。它有记忆，人格写进记忆里，用久了知道我的习惯、知道我受不了什么样的报告，技能还能自己长。那是我第一次觉得「这不像工具，像个同事」。代价是记忆变成黑箱——它为什么这么判断，我越来越复述不出来，出了问题只能靠猜。</p>
+<p>三月三十一日 Claude Code 把 source map 误打进了发布包，五十一万行代码公开——那一周我把它读了一遍，「引擎该干哪些脏活」这份清单才算有了出处。</p>
+<p>下半年起了自研的念头。框架三五天就搭起来，然后发现自己是在给模型擦屁股：上下文压缩、状态持久化、工具超时、证据留存，一件一件补。补到第七件的时候我认了，这些活我补不过一个社区。同期 ARTEX 那阵火烧得很旺，我也拿它跑过、改过；它解决的是「能跑」，不是「能交付」。</p>
+<p>年底回到现成的 harness 上。Pi &#x2F; DSH 这类底座把引擎那层做完了，「一切皆插件」意味着挂技能、挂工具、挂闸门都不用碰它的代码。这时候真正要回答的问题才浮出来：<strong>引擎之外，我该造哪一层？</strong></p>
+<p>本文标题里的「之外」就是这个意思。下面三章都在回答这一句。</p>
 <h2 id="一、先算账：引擎为什么不该自己写"><a href="#一、先算账：引擎为什么不该自己写" class="headerlink" title="一、先算账：引擎为什么不该自己写"></a>一、先算账：引擎为什么不该自己写</h2><p>自研一个能跑长程任务的 Agent 引擎，成本不在第一版，在后面每一版。</p>
 <p><strong>一是模型厂商的协同演化吃不到。</strong> 现在主流厂商都在拿自家 Agent 的运行轨迹训模型，模型越来越熟悉自家 harness 的工具定义和调用风格，左脚踩右脚往上走。Codex 的提示词里能写「简单任务别用 plan 工具」，是因为模型已经把「什么时候该规划」训进权重了。第三方 harness 天生拿不到这层红利，只能靠提示词去补，补得越多越僵。</p>
 <p><strong>二是开源社区的迭代量级对不上。</strong> 一个活跃的 Agent 项目背后是几百上千个 issue、PR 和真实场景的毒打。你也是拿 AI 在写引擎，一个人加一个模型，凭什么写过一个社区加一个模型？训练数据是同一批，工具是同一套，差的是跑过的现场数量。</p>
@@ -302,7 +309,7 @@
         </div>
           
         <div class="top-div">
-          <ol class="top-box"><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%AE%97%E8%B4%A6%EF%BC%9A%E5%BC%95%E6%93%8E%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%AF%A5%E8%87%AA%E5%B7%B1%E5%86%99"><span class="top-box-text">一、先算账：引擎为什么不该自己写</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E5%B1%82%E7%BB%93%E6%9E%84%EF%BC%9A%E5%93%AA%E4%B8%80%E5%B1%82%E6%89%8D%E6%98%AF%E6%88%91%E4%BB%AC%E7%9A%84"><span class="top-box-text">二、三层结构：哪一层才是我们的</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%89%E3%80%81%E7%9C%9F%E6%AD%A3%E5%80%BC%E9%92%B1%E7%9A%84%E4%B8%89%E4%BB%B6%E4%BA%8B%EF%BC%9A%E7%8A%B6%E6%80%81%E3%80%81%E7%BA%AA%E5%BE%8B%E3%80%81%E8%AF%81%E6%8D%AE"><span class="top-box-text">三、真正值钱的三件事：状态、纪律、证据</span></a><ol class="top-box-child"><li class="top-box-item top-box-level-3"><a class="top-box-link" href="#3-1-%E7%8A%B6%E6%80%81%E6%94%BE%E6%96%87%E4%BB%B6%EF%BC%8C%E4%B8%8D%E6%94%BE%E5%AF%B9%E8%AF%9D"><span class="top-box-text">3.1 状态放文件，不放对话</span></a></li><li class="top-box-item top-box-level-3"><a class="top-box-link" href="#3-2-%E7%BA%AA%E5%BE%8B%E5%86%99%E6%88%90%E4%BB%A3%E7%A0%81%EF%BC%8C%E4%B8%8D%E5%86%99%E8%BF%9B%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="top-box-text">3.2 纪律写成代码，不写进提示词</span></a></li><li class="top-box-item top-box-level-3"><a class="top-box-link" href="#3-3-%E8%AF%81%E6%8D%AE%E7%94%B1%E5%B7%A5%E5%85%B7%E7%94%9F%E6%88%90%EF%BC%8CAgent-%E5%8F%AA%E8%B4%9F%E8%B4%A3%E7%BC%96%E6%8E%92"><span class="top-box-text">3.3 证据由工具生成，Agent 只负责编排</span></a></li></ol></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%9B%9B%E3%80%81%E5%BE%AA%E7%8E%AF%E6%80%8E%E4%B9%88%E5%8A%A0%EF%BC%8C%E5%8A%A0%E5%9C%A8%E5%93%AA"><span class="top-box-text">四、循环怎么加，加在哪</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%BA%94%E3%80%81%E5%8A%A0%E8%83%BD%E5%8A%9B%E5%8A%A0%E5%9C%A8%E5%93%AA%EF%BC%9A%E5%B7%A5%E5%85%B7%E3%80%81%E6%95%B0%E6%8D%AE%E3%80%81%E5%9C%BA%E6%99%AF%EF%BC%8C%E4%B8%8D%E6%98%AF%E6%9E%B6%E6%9E%84"><span class="top-box-text">五、加能力加在哪：工具、数据、场景，不是架构</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%85%AD%E3%80%81%E4%BB%80%E4%B9%88%E6%83%85%E5%86%B5%E4%B8%8B%E8%AF%A5%E6%8E%A8%E7%BF%BB%E4%B8%8A%E9%9D%A2%E8%BF%99%E5%A5%97"><span class="top-box-text">六、什么情况下该推翻上面这套</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%83%E3%80%81%E8%90%BD%E5%9C%B0%E9%A1%BA%E5%BA%8F"><span class="top-box-text">七、落地顺序</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%85%AB%E3%80%81%E6%9C%80%E5%90%8E%EF%BC%9A%E6%8A%A4%E5%9F%8E%E6%B2%B3%E4%B8%8D%E5%9C%A8%E6%9E%B6%E6%9E%84%E9%87%8C"><span class="top-box-text">八、最后：护城河不在架构里</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%8F%82%E8%80%83"><span class="top-box-text">参考</span></a></li></ol>
+          <ol class="top-box"><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E3%80%87%E3%80%81%E8%BF%99%E6%9D%A1%E8%B7%AF%E6%98%AF%E6%80%8E%E4%B9%88%E8%B5%B0%E8%BF%87%E6%9D%A5%E7%9A%84"><span class="top-box-text">〇、这条路是怎么走过来的</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%AE%97%E8%B4%A6%EF%BC%9A%E5%BC%95%E6%93%8E%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%AF%A5%E8%87%AA%E5%B7%B1%E5%86%99"><span class="top-box-text">一、先算账：引擎为什么不该自己写</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%BA%8C%E3%80%81%E4%B8%89%E5%B1%82%E7%BB%93%E6%9E%84%EF%BC%9A%E5%93%AA%E4%B8%80%E5%B1%82%E6%89%8D%E6%98%AF%E6%88%91%E4%BB%AC%E7%9A%84"><span class="top-box-text">二、三层结构：哪一层才是我们的</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%89%E3%80%81%E7%9C%9F%E6%AD%A3%E5%80%BC%E9%92%B1%E7%9A%84%E4%B8%89%E4%BB%B6%E4%BA%8B%EF%BC%9A%E7%8A%B6%E6%80%81%E3%80%81%E7%BA%AA%E5%BE%8B%E3%80%81%E8%AF%81%E6%8D%AE"><span class="top-box-text">三、真正值钱的三件事：状态、纪律、证据</span></a><ol class="top-box-child"><li class="top-box-item top-box-level-3"><a class="top-box-link" href="#3-1-%E7%8A%B6%E6%80%81%E6%94%BE%E6%96%87%E4%BB%B6%EF%BC%8C%E4%B8%8D%E6%94%BE%E5%AF%B9%E8%AF%9D"><span class="top-box-text">3.1 状态放文件，不放对话</span></a></li><li class="top-box-item top-box-level-3"><a class="top-box-link" href="#3-2-%E7%BA%AA%E5%BE%8B%E5%86%99%E6%88%90%E4%BB%A3%E7%A0%81%EF%BC%8C%E4%B8%8D%E5%86%99%E8%BF%9B%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="top-box-text">3.2 纪律写成代码，不写进提示词</span></a></li><li class="top-box-item top-box-level-3"><a class="top-box-link" href="#3-3-%E8%AF%81%E6%8D%AE%E7%94%B1%E5%B7%A5%E5%85%B7%E7%94%9F%E6%88%90%EF%BC%8CAgent-%E5%8F%AA%E8%B4%9F%E8%B4%A3%E7%BC%96%E6%8E%92"><span class="top-box-text">3.3 证据由工具生成，Agent 只负责编排</span></a></li></ol></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%9B%9B%E3%80%81%E5%BE%AA%E7%8E%AF%E6%80%8E%E4%B9%88%E5%8A%A0%EF%BC%8C%E5%8A%A0%E5%9C%A8%E5%93%AA"><span class="top-box-text">四、循环怎么加，加在哪</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%BA%94%E3%80%81%E5%8A%A0%E8%83%BD%E5%8A%9B%E5%8A%A0%E5%9C%A8%E5%93%AA%EF%BC%9A%E5%B7%A5%E5%85%B7%E3%80%81%E6%95%B0%E6%8D%AE%E3%80%81%E5%9C%BA%E6%99%AF%EF%BC%8C%E4%B8%8D%E6%98%AF%E6%9E%B6%E6%9E%84"><span class="top-box-text">五、加能力加在哪：工具、数据、场景，不是架构</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%85%AD%E3%80%81%E4%BB%80%E4%B9%88%E6%83%85%E5%86%B5%E4%B8%8B%E8%AF%A5%E6%8E%A8%E7%BF%BB%E4%B8%8A%E9%9D%A2%E8%BF%99%E5%A5%97"><span class="top-box-text">六、什么情况下该推翻上面这套</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%83%E3%80%81%E8%90%BD%E5%9C%B0%E9%A1%BA%E5%BA%8F"><span class="top-box-text">七、落地顺序</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%85%AB%E3%80%81%E6%9C%80%E5%90%8E%EF%BC%9A%E6%8A%A4%E5%9F%8E%E6%B2%B3%E4%B8%8D%E5%9C%A8%E6%9E%B6%E6%9E%84%E9%87%8C"><span class="top-box-text">八、最后：护城河不在架构里</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%8F%82%E8%80%83"><span class="top-box-text">参考</span></a></li></ol>
         </div>
           
       </div>
@@ -310,10 +317,10 @@
 
     
       <div class="next-post">
-        <a class="purple-link" href="/2026/09/28/pi-coding-agent-windows-setup/">
+        <a class="purple-link" href="/tools-extension/">
           <h3 class="post-title">
             
-            下一篇：Pi Coding Agent Windows 原生环境配置指南
+            下一篇：工具是手的延长
           </h3>
         </a>
       </div>
@@ -400,16 +407,6 @@
 
 
 
-  <script>window.__runMermaid = function () {
-      if (typeof mermaid === 'undefined' || window.__mermaidDone) { return; }
-      window.__mermaidDone = true;
-      var dark = document.documentElement.classList.contains('dark')
-        || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      mermaid.initialize({ startOnLoad: false, securityLevel: 'loose',
-        theme: dark ? "dark" : "default" });
-      mermaid.run({ querySelector: '.mermaid' }).catch(function (e) {
-        console.error('mermaid render failed:', e);
-      });
-    };</script><script src="/vendor/mermaid.min.js" charset="utf-8" onload="window.__runMermaid()"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js" charset="utf-8" onload="window.__runMermaid()"></script><script>window.addEventListener('load', function () { window.__runMermaid(); });</script></body>
+  <!-- hexo injector body_end start --><style>.mermaid{display:flex;justify-content:center;margin:1.4em 0;overflow-x:auto}</style><script src="/js/mermaid.min.js"></script><script src="/js/mermaid-init.js"></script><!-- hexo injector body_end end --></body>
 </html>
 

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    
+
+    
+<script>!function(){var e=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,t=localStorage.getItem("use-color-scheme")||"auto";("dark"===t||e&&"light"!==t)&&document.documentElement.classList.toggle("dark",!0)}()</script>
+    
+
+<meta charset="utf-8" >
+
+<title>工具是手的延长</title>
+<meta name="keywords" content="工具是手的延长, 安全,渗透测试,应急响应,漏洞分析,安全运维">
+<meta name="description" content="工具的更替，很少是因为喜新。多数时候是手上这一件，够不到下一步要伸的地方。
+这一年我换了五次。Claude Code、Codex、Hermes、ARTEX，还有在 pi 底座上自己搭的那一次尝试。名字换来换去，落到地上其实只有一条链：ART">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="工具是手的延长">
+<meta property="og:description" content="工具的更替，很少是因为喜新。多数时候是手上这一件，够不到下一步要伸的地方。
+这一年我换了五次。Claude Code、Codex、Hermes、ARTEX，还有在 pi 底座上自己搭的那一次尝试。名字换来换去，落到地上其实只有一条链：ART">
+
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="stylesheet" href="/style/main.css">
+
+  <meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="54ury" type="application/atom+xml">
+<link rel="alternate" href="/rss2.xml" title="54ury" type="application/rss+xml">
+</head>
+  <body>
+    <div id="app" class="main">
+
+<div class="site-header-container">
+  <div class="site-header">
+    <div class="left">
+      
+      
+      <a href="https://z50n6.github.io" class="no-avatar">
+        <h1 class="site-title">54ury</h1>
+      </a>
+    </div>
+    
+    
+    <div class="site-marquee" aria-hidden="true">
+      <span class="site-marquee-text" style="animation-duration: 14s; color: #9a6b1f;">
+        <i class="site-marquee-dot" style="background: #9a6b1f;"></i>写点东西，保持思考 · 安全学习之路
+      </span>
+    </div>
+    
+    <div class="right">
+        
+        <button type="button" class="theme-switch" id="theme-switch" aria-label="切换亮色/暗色主题" title="切换主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+        </button>
+        <i class="icon menu-switch icon-menu-outline" ></i>
+    </div>
+  </div>
+</div>
+
+<script>
+  // 手动切换亮/暗：写入 html.dark 并记忆到 use-color-scheme（与 head.ejs 的读取键一致）
+  (function () {
+    var btn = document.getElementById('theme-switch');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('use-color-scheme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+</script>
+
+
+<div class="menu-container" style="height: 0;opacity: 0;">
+<nav class="menu-list">
+  
+      <a class="menu" href="/">
+        首页
+      </a>
+    
+  
+      <a class="menu" href="/tags/">
+        标签
+      </a>
+    
+  
+      <a class="menu" href="/categories/">
+        分类
+      </a>
+    
+  
+      <a class="menu" href="/archives/">
+        归档
+      </a>
+    
+  
+      <a class="menu" href="/about/">
+        关于
+      </a>
+    
+  
+</nav>
+</div>
+
+
+
+  <div class="content-container">
+    <div class="post-detail">
+      
+      <h2 class="post-title">工具是手的延长</h2>
+      <div class="post-info post-detail-info">
+        <span><i class="icon icon-calendar-outline"></i> 2026-12-09</span>
+        
+          <span>
+          <i class="icon icon-pricetags-outline"></i>
+            
+              <a href="/tags/AI%E8%B5%8B%E8%83%BD/">
+              AI赋能
+                
+                  ，
+                
+              </a>
+            
+              <a href="/tags/%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B8%97%E9%80%8F/">
+              自动化渗透
+                
+                  ，
+                
+              </a>
+            
+              <a href="/tags/agent/">
+              agent
+                
+              </a>
+            
+          </span>
+        
+      </div>
+      <div class="post-content-wrapper">
+        <div class="post-content">
+          <p>工具的更替，很少是因为喜新。多数时候是手上这一件，够不到下一步要伸的地方。</p>
+<p>这一年我换了五次。Claude Code、Codex、Hermes、ARTEX，还有在 pi 底座上自己搭的那一次尝试。名字换来换去，落到地上其实只有一条链：ARTEX 出去打点，Hermes 回来复测，自己写的交付 skill 把结论做成 .docx。一年下来真正变的，不是工具的名字，是我站在这条链里的位置——从前每一步都要看着，后来只看两处：复测结论和交付稿。</p>
+<p>按用下来的顺序写。每一段只说清楚四件事：怎么配的、解决了什么、卡在哪里、为什么往下一步走。</p>
+<span id="more"></span>
+
+<h2 id="一、把配置从手里交出去"><a href="#一、把配置从手里交出去" class="headerlink" title="一、把配置从手里交出去"></a>一、把配置从手里交出去</h2><p>最早是手改 <code>~/.claude/settings.json</code>。换供应商，改 <code>base_url</code> 和 token，改完重启。一个项目要用两个端点做对照，一天来回切五六遍，改到后来，手指比脑子先烦。</p>
+<p>cc-switch 解决的正是这件事：几套配置存起来，点一下就切。它本身没有技术含量，改的还是那个 JSON，但切换成本从两分钟降到两秒之后，行为跟着变了——我开始按任务挑端点，便宜模型跑批量，贵的跑分析，不再一个模型打天下。再往后，这成了习惯：同一个任务两个端点各跑一遍，看结论差多少。很多活其实用不着强模型，只是提示词写得含糊。</p>
+<p>年底，这一段又往前走了一步。换成 magpie：它起一个本地网关，Claude Code、Pi、DeepSeek Harness、Hermes、Orca 都从它取模型，我只维护一份供应商配置。用量和缓存命中率也能看见——哪条链路在烧钱，哪一次是缓存省下来的，一目了然。</p>
+<p>工具越多，这件事越要紧。一台机器上跑着五六个 agent 的时候，配置的复用，比任何单个工具多出一个功能都值钱。</p>
+<h2 id="二、把打法从脑子里搬出来"><a href="#二、把打法从脑子里搬出来" class="headerlink" title="二、把打法从脑子里搬出来"></a>二、把打法从脑子里搬出来</h2><p>skill 是我第一次把经验搬出脑子。一个目录，一个 <code>SKILL.md</code>，加几个引用文件：</p>
+<figure class="highlight text"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">skills/</span><br><span class="line">└── web-authz-review/</span><br><span class="line">    ├── SKILL.md              # 什么时候用、按什么顺序看、输出什么</span><br><span class="line">    ├── refs/</span><br><span class="line">    │   ├── idor-checklist.md</span><br><span class="line">    │   └── evidence-format.md</span><br><span class="line">    └── scripts/</span><br><span class="line">        └── extract-endpoints.py</span><br></pre></td></tr></table></div></figure>
+
+<p>好处很直接：同样的活不用每次重讲，模型照着 checklist 走，漏项明显变少。写到第三个我才明白，skill 的本质不是提示词模板，是<strong>把领域纪律外化</strong>——哪些必须看、哪些必须留证、哪些绝对不下结论。</p>
+<p>坑也在这儿。年初我往目录里塞了四十来个 skill，模型明显变迟钝。不是它笨，是每个 skill 的描述都常驻上下文，四十条描述就是一笔固定租金，而我一周只用得上三四个。后来改成按项目挂目录，只挂当前任务需要的那几个，同一个模型状态就回来了。</p>
+<p>这个坑和社区里的做法刚好对上。Hello-CTF 那套 skill 树是十三个方向、一百五十个知识域，但 <code>SKILL.md</code> 里只有一张方向路由表，先按题目类型路由到方向索引，再路由到知识域文件。它明明白白写着「不要在未确认方向时通读全部文件——先路由，再加载」。我早期的问题不是技能不够，是没有路由，只有一锅端。</p>
+<p>社区技能包这一年也长成了规模，值得记一笔：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>包</th>
+<th>规模</th>
+<th>真正提供的东西</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>WooYun Legacy</td>
+<td>22,132 条业务逻辑漏洞案例</td>
+<td>案例引用 + 高危率统计</td>
+</tr>
+<tr>
+<td>Claude-BugHunter</td>
+<td>85 个 skill &#x2F; 681 份披露报告</td>
+<td>按漏洞类拆的检测模式与链路模板</td>
+</tr>
+<tr>
+<td>SecSkills</td>
+<td>19 类 Web + 36 份 reference</td>
+<td>全流程手册，可当 <code>CLAUDE.md</code> 直接用</td>
+</tr>
+<tr>
+<td>Hello-CTF</td>
+<td>13 个方向 &#x2F; 150+ 知识域</td>
+<td>路由 + 按需加载的组织方式</td>
+</tr>
+<tr>
+<td>av-evasion-skills</td>
+<td>单文件 Loader</td>
+<td>v4.1→v5.2，每一版解决一个检测面</td>
+</tr>
+<tr>
+<td>Cloudflare security-audit</td>
+<td>六阶段审计 + 校验脚本</td>
+<td>覆盖台账、候选复核、结构化结论</td>
+</tr>
+</tbody></table></div>
+<p>Cloudflare 那份代码审计 skill 值得单独说一句，因为它是唯一一份把「怎么证明你查过」写进文件的。六个阶段——侦察、按覆盖台账分派、候选验证、结构化输出、独立复核、中性报告。它不让模型自己说「我查了」，而是要求先写 <code>coverage-ledger.json</code>，谁查了哪个面、结论是什么，逐条入账，再由另一组 agent 复核；每个候选给一个全新的验证者去证伪，结论只分三档：成立、待验证、证伪，待验证的不许标危害等级。真正的对象不是漏洞，是覆盖面和证据。</p>
+<p>从它们身上能看出三件事。其一，技能的价值在语料和引用，不在方法论——WooYun Legacy 自己做过十二组对照评测，不加插件的模型在领域专业断言上已经通过 98%（47&#x2F;48），加了插件 72&#x2F;72 全过，差异全落在「案例引用」和「统计数字」这两项，方法论模型本来就会。其二，规模必须配路由，没有路由的规模只是租金。其三，技能会腐坏：WooYun Legacy 已经停维护，理由写得直白；免杀那套也明说结论只对当时的沙箱和规则版本成立。技能是有半衰期的资产，不是一次写完全年吃。</p>
+<h2 id="三、让它伸手"><a href="#三、让它伸手" class="headerlink" title="三、让它伸手"></a>三、让它伸手</h2><p>skill 解决「怎么做」，MCP 解决「能不能碰到东西」。</p>
+<p>我给 Claude Code 接了 Burp 和 Yakit 的 MCP，把一次渗透的历史流量导进去，让它先排序：哪几个包最可能越权、哪个接口的参数可疑。这活它做得比我快，也比我耐烦。</p>
+<p>后来固定成一种姿势：不让它下判断，只让它做机械活——接口去重、参数归类、把可疑响应的差异摘出来。判断我做，但它把材料摆好。</p>
+<p>更深一层的用法是联动，而不是查询。ARTEX 还没火起来的时候，我用 Hermes 做渗透：kali 上起 Yakit MCP，让 Hermes 直接操作 fuzzer——自己生成 tab、自己贴请求、自己发包、自己截图，最后把结果交给它写报告。这一套是能跑通的，一个 agent 从头到尾不出会话。</p>
+<p>问题在维护。每一步截图都要落到正确位置，tab 开多了自己都记不清哪张对应哪个洞，换个项目又要重新摆一遍。能自动化的证据链，最后都该变成数据，而不是图片——这句话是那次之后才想明白的。</p>
+<h2 id="四、换-agent，不换骨架"><a href="#四、换-agent，不换骨架" class="headerlink" title="四、换 agent，不换骨架"></a>四、换 agent，不换骨架</h2><p>Codex 的用法和 Claude Code 没什么区别，就是换了个 agent 工具：同样的 skill 目录、同样的 MCP 配置，只是审批粒度、沙箱边界、执行命令的方式不一样。写脚本、连续改文件、反复跑到测试通过，我用它多一点；要读一堆文件、跨模块推理、给方案，走 Claude Code。</p>
+<p>同一套骨架我也在 pi 上跑过：pi + skill + mcp，做过渗透测试，也做过应急响应。结论是一样的——能力跟着 skill 和 MCP 走，不跟着某个 agent 走。哪家的 harness 都能装，差别只在工程细节。</p>
+<p>这件事对后面很关键：既然骨架是通用的，那我要沉淀的就不该是「某家的用法」，而是文件、工具、脚本这些能带走的东西。</p>
+<h2 id="五、会记事的同事"><a href="#五、会记事的同事" class="headerlink" title="五、会记事的同事"></a>五、会记事的同事</h2><p>到这一步，痛点从「能力」变成了「记性」。每次开新会话我都要重讲：我是谁、目标是什么、哪些资产不能碰、报告要什么格式。写进 <code>CLAUDE.md</code> 也没用，它只在我把文件喂进去那一刻才看见。</p>
+<p>Hermes 的差别是记忆和人格持久化，人格写在记忆里而不是项目根目录的 md 里。配好之后它知道我的偏好——报告要多短、证据要几件套、拿不准的事先问还是先打。它还会自己长技能：一次打法跑完能整理成新技能，下次直接用。最实用的是渠道，人在外面一条消息就能下发任务、回来收结果。</p>
+<p>用了两个月，两个问题浮出来。</p>
+<p>一是记忆会把错误固化。它记反过某类接口的鉴权模式，后面连着三次任务都带着这个前提跑，我看报告才觉出不对。记忆里该放偏好和事实，不该放结论——结论会过期。</p>
+<p>二是可解释性变差。记忆越厚，它为什么这么判断我越复述不出来。工具出问题我能查日志，同事出问题只能问它，而它给的还是它自己的说法。后来定了条规矩：凡是进报告的结论，必须在证据目录里有对应文件，不许只在记忆里成立。</p>
+<h2 id="六、先跑通，再谈改"><a href="#六、先跑通，再谈改" class="headerlink" title="六、先跑通，再谈改"></a>六、先跑通，再谈改</h2><p>ARTEX 是我现在真正用来跑渗透的框架。Go 写的单体，结构很朴素：从外部摸资产，资产图和探索路径图分开维护，试探记录全留，一步一步往里打。</p>
+<p>比人快的地方很具体：外网资产多的时候，「扫、探、记」的循环不用人盯着，一张图能自己长出来。用法就是给范围、看结果、挑值得深挖的往下带。</p>
+<p>但必须说清楚它的短板：最后一个开源版本不能生成可交付的报告。它能证明自己「试过什么」，不能证明「漏洞成立什么、影响多大、客户该看哪几段」。这一年来 fork 和二开版本不少，各自加了功能，有人补报告、有人补编排、有人补 UI。我自己也二开过，但二开归二开：这些 fork 改的是别人的框架，行为没经过审计，不安全的东西不能拿去打真目标。所以它们我只当学习项目读、当练手跑，正式动手还是用最后一个开源版本——它至少行为清楚、问题可查。</p>
+<p>我目前的稳定流程是：开源版 ARTEX 先跑，产出结果，然后交给 Hermes 做二次验证。这一步比继续改框架更值：框架负责广度和体力，复测负责结论能不能站住。</p>
+<p>还有一笔账必须记：ARTEX 是自主规划的，token 烧得凶。它自己决定下一步探哪里，就往上下文里不断堆计划、历史、页面摘要，缓存命中率还低，几乎每次都是全量输入。跑一次，计价器转得很快，说「心在滴血」不夸张。</p>
+<p>这直接决定了它在流程里的位置：负责一次性的广度，不做反复试错的地方。范围给窄、目标给清楚，让它跑一轮交结果；要穷举、要变体、要精细打磨的活，交给便宜链路或者人。</p>
+<h2 id="七、把结论做成交付物"><a href="#七、把结论做成交付物" class="headerlink" title="七、把结论做成交付物"></a>七、把结论做成交付物</h2><p>复测这一步，Hermes 干的是：把 ARTEX 的发现逐条重放一遍，确认基线、差分、回显三件套都在，复现不了的不进报告。它比人稳，也比人快——人复测到第七个，就开始偷懒。</p>
+<p>然后是交付。这块我以前一直是手拼：报告模板在 Word 里，漏洞描述在笔记里，截图在另一个目录，每次交付都是几个小时的复制粘贴，还容易漏项。</p>
+<p>后来做了件事：把公司的渗透测试报告模板做成可复用的 skill。思路是在干净母版上做克隆手术，而不是重建文档。母版保留全部格式——页眉 logo 与地址电话、页脚「页码 &#x2F; 总页数」、封面 <code>titlePg</code>、多级编号、五张表的底色、通过&#x3D;绿 &#x2F; 存在&#x3D;红。生成器只吃一份 JSON：客户、系统、日期、目标清单、漏洞清单，每个漏洞的位置、分析、影响、加固。出稿后自动刷目录页码、跑格式自检，编号层级、表格合并、页码域、字体规整、占位符残留，二十一项过完再交。换甲方模板时不用重写脚本，重新造一次母版即可。</p>
+<p>改到第二版的时候，我砍掉了截图依赖。原来报告里每个漏洞配几张图，问题很明显：截图要人对位置，漏一张就是交付前返工；图片不能 diff，复测时只能眼看「像不像上次那样」；体积大、看不清，打印出来一坨灰。</p>
+<p>现在改成在「漏洞影响」里直接写请求包和响应包，关键行标出来。同一份证据既是给人看的证明，也是复测时能直接重放的输入：</p>
+<figure class="highlight http"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">POST</span> <span class="string">/sys/user/getUserInfo</span> <span class="meta">HTTP/1.1</span></span><br><span class="line"><span class="attribute">Host</span><span class="punctuation">: </span>target:8010</span><br><span class="line"><span class="attribute">Cookie</span><span class="punctuation">: </span>JSESSIONID=&lt;A 的会话&gt;</span><br><span class="line"></span><br><span class="line"><span class="language-json"><span class="punctuation">&#123;</span><span class="attr">&quot;userId&quot;</span><span class="punctuation">:</span><span class="string">&quot;1001&quot;</span><span class="punctuation">&#125;</span></span></span><br></pre></td></tr></table></div></figure>
+
+<figure class="highlight http"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">HTTP/1.1</span> <span class="number">200</span> OK</span><br><span class="line"></span><br><span class="line"><span class="language-css">&#123;&quot;<span class="selector-tag">code</span>&quot;:<span class="number">0</span>,<span class="string">&quot;data&quot;</span>:&#123;&quot;userId&quot;:<span class="string">&quot;1002&quot;</span>,<span class="string">&quot;phone&quot;</span>:<span class="string">&quot;138****&quot;</span>&#125;&#125;</span></span><br></pre></td></tr></table></div></figure>
+
+<p>基线、差分、marker 回显三段一摆，漏没漏一眼能看出来，复测照着发一遍就知道修没修。截图只在「界面状态」确实说不清的时候补一张，不再当主证据。</p>
+<figure class="highlight text"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">ARTEX  ──发现──▶  Hermes 复测（基线/差分/回显）</span><br><span class="line">                          │</span><br><span class="line">                          ▼</span><br><span class="line">             交付 skill：母版克隆 + JSON 填充</span><br><span class="line">                          │   证据 = 请求/响应包（可重放、可 diff）</span><br><span class="line">                          ▼</span><br><span class="line">                    .docx（目录已刷、21 项自检过）</span><br></pre></td></tr></table></div></figure>
+
+<p>这条链的意义不在省时间，在交付物也变成了代码。报告长什么样、哪些项必须齐，写在脚本里；模型只负责「漏洞分析」和「加固建议」这些需要人话的段落。流程跑一百次，格式不会漂。</p>
+<h2 id="八、往上盖一层"><a href="#八、往上盖一层" class="headerlink" title="八、往上盖一层"></a>八、往上盖一层</h2><p>最后一个方向是往上盖。GitHub 上基于 pi、DSH 这类底座的项目不少，优秀的直接拿来用就行——自己写整个 harness 的账算不过来。</p>
+<p>我自己折腾过一个：基于 pi harness 做渗透测试编排，Planner 规划、多 worker 执行、Verifier 验证。分层和纪律我是清楚的：Planner 出计划但不碰目标，worker 一次性任务、结果落文件，Verifier 只认证据不看叙述。</p>
+<p>撞到的是成本。只有 deepseek-flash 这种便宜模型可用，Planner 的规划质量撑不住多 worker 编排；想上更强的模型，账很现实——克劳德、GPT、Gemini 都不便宜，GLM 也不便宜，我主力还是 deepseek。订阅过 kimi，输出慢，等着着急。</p>
+<p>关于 deepseek 得多说一句，免得读成「便宜凑合」。社区里跑渗透的主流底座就是 deepseek，尤其 flash。TSecBench 的 Agent 榜上，前十几名基本都挂 deepseek-flash，第一名 95.86 分，单轮评测吃掉二十亿 token 级别的量。这不是省钱的选择，是「够用且跑得起」的选择。真实项目里也差不多，大多数用 deepseek，少数用贵模型，价差摆在那儿。</p>
+<p>但我对它的评价要保守：deepseek 写代码我觉得还不算强，可能是我不会用。做渗透的时候它擅长的是按图索骥、按纪律走流程，不是从零写一个稳的东西。这也解释了为什么我愿意用别人的框架、不愿意长期自研——写代码那一段正是它的短板。</p>
+<p>还得把自己的手艺摆上桌：我不是开发。编程学过，写个 POC、改个 EXP 没问题，脚本级别的活儿能交；但「写一个项目」是另一回事，要分层、要处理异常、要考虑别人怎么用，我离这个差得远。加上 deepseek 写出来的东西 bug 不少，两头一凑，结论就很清楚——不做自主渗透的项目。这不是保守，是知道自己做出来的东西没法对结果负责：一个自己都调不熟的框架，跑出来的结论我不敢签交付。</p>
+<p>所以这个项目停在「跑通骨架、知道哪里会断」的位置。我不觉得这是失败：在 pi 底座上盖房子这件事，我主要是为了学新思想、跟进 AI 动态，顺带看清网络安全项目里哪些做法能落地。真要做产品，拿现成的开源项目改，比自己从零写便宜得多。</p>
+<p>更划算的是另一条路：学师傅们的思路和方法。同样一个「证据三件套」，别人踩过坑写下来的顺序、边界、判定标准，我拿来直接用，比自己造一遍再发现哪里不对省得多。工具是可以买、可以借的，判断不行——判断只能从别人的经验和自己的复测里长出来。</p>
+<h2 id="现在的形状"><a href="#现在的形状" class="headerlink" title="现在的形状"></a>现在的形状</h2><p>一年走完，固定在纸上的就一条链：</p>
+<pre class="mermaid">flowchart LR
+  A["ARTEX<br/>外网打点 · 资产图/路径图"] --> B["Hermes<br/>复测：基线 / 差分 / 回显"]
+  B --> C["交付 skill<br/>母版克隆 · 请求/响应包作证据"]
+  C --> D[".docx<br/>目录已刷 · 21 项自检"]</pre>
+
+<p>分工是这样的：打点交给 ARTEX 跑广度，不追求结论；验证交给 Hermes 复测，复现不了的不进报告；交付交给自写的报告 skill 管格式和完整性，证据以请求&#x2F;响应包内嵌，模型只写分析段；学习留给 pi 底座上的编排实验，用来跟新东西，不当生产用。日常那些不成链条的安全杂活，在 Windows 上的 DSH Desktop 里做，模型同样从 magpie 的 key 走；pi 也会开，每天早上第一次打开自动加载一遍 <a target="_blank" rel="noopener" href="https://github.com/zarazhangrui/follow-builders">follow-builders</a> 的摘要——只看做产品、有原创观点的人说了什么，比刷信息流有用。</p>
+<p>另一头也定了形：重的活，ARTEX 和 Hermes，放在 kali 里跑；轻的活和杂事在 Windows 上用 DSH Desktop 与 pi；模型统一从 magpie 的一个 key 出。攻击面在一台机器，编辑和记录在另一台，中间是网关。</p>
+<p>回头看，这一年真正的变化不是换了几个工具，是我把自己从流程里挪出来了。以前每一步都要我看着，现在框架跑、Hermes 验、脚本出报告，我只看两处。人退后半步，才看得见整条链。</p>
+<p>工具会换，这条链不会。</p>
+<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
+<li>YAK Project 《网络安全 Harness 的悲歌》，2026-10-23</li>
+<li>船山信安 《104 道 Web 题做对 101 道：一个渗透 Agent 的「管理制度」长什么样》，2026-12-03</li>
+<li>李白你好 《开源全自主 AI 渗透框架对比：ARTEX、PentAGI 与 Shannon》，2026-12-09</li>
+<li>tanweai&#x2F;wooyun-legacy: WooYun 业务逻辑案例库 skill</li>
+<li>elementalsouls&#x2F;Claude-BugHunter: 85 个 skill &#x2F; 681 份披露报告</li>
+<li>ProbiusOfficial&#x2F;Hello-CTF: CTF 技能树，路由 + 按需加载</li>
+<li>bluechips-zhao&#x2F;av-evasion-skills: Shellcode 与 Loader 工程化</li>
+<li>cloudflare&#x2F;security-audit-skill: 多阶段代码审计 skill，覆盖台账 + 独立复核</li>
+</ul>
+
+        </div>
+          
+        <div class="top-div">
+          <ol class="top-box"><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%80%E3%80%81%E6%8A%8A%E9%85%8D%E7%BD%AE%E4%BB%8E%E6%89%8B%E9%87%8C%E4%BA%A4%E5%87%BA%E5%8E%BB"><span class="top-box-text">一、把配置从手里交出去</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%BA%8C%E3%80%81%E6%8A%8A%E6%89%93%E6%B3%95%E4%BB%8E%E8%84%91%E5%AD%90%E9%87%8C%E6%90%AC%E5%87%BA%E6%9D%A5"><span class="top-box-text">二、把打法从脑子里搬出来</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%89%E3%80%81%E8%AE%A9%E5%AE%83%E4%BC%B8%E6%89%8B"><span class="top-box-text">三、让它伸手</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%9B%9B%E3%80%81%E6%8D%A2-agent%EF%BC%8C%E4%B8%8D%E6%8D%A2%E9%AA%A8%E6%9E%B6"><span class="top-box-text">四、换 agent，不换骨架</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%BA%94%E3%80%81%E4%BC%9A%E8%AE%B0%E4%BA%8B%E7%9A%84%E5%90%8C%E4%BA%8B"><span class="top-box-text">五、会记事的同事</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%85%AD%E3%80%81%E5%85%88%E8%B7%91%E9%80%9A%EF%BC%8C%E5%86%8D%E8%B0%88%E6%94%B9"><span class="top-box-text">六、先跑通，再谈改</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E4%B8%83%E3%80%81%E6%8A%8A%E7%BB%93%E8%AE%BA%E5%81%9A%E6%88%90%E4%BA%A4%E4%BB%98%E7%89%A9"><span class="top-box-text">七、把结论做成交付物</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%85%AB%E3%80%81%E5%BE%80%E4%B8%8A%E7%9B%96%E4%B8%80%E5%B1%82"><span class="top-box-text">八、往上盖一层</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E7%8E%B0%E5%9C%A8%E7%9A%84%E5%BD%A2%E7%8A%B6"><span class="top-box-text">现在的形状</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%8F%82%E8%80%83"><span class="top-box-text">参考</span></a></li></ol>
+        </div>
+          
+      </div>
+    </div>
+
+    
+      <div class="next-post">
+        <a class="purple-link" href="/2026/09/28/pi-coding-agent-windows-setup/">
+          <h3 class="post-title">
+            
+            下一篇：Pi Coding Agent Windows 原生环境配置指南
+          </h3>
+        </a>
+      </div>
+    
+  </div>
+
+
+
+
+
+
+
+<footer>
+<div class="site-footer">
+  <div class="social-container">
+    
+      
+        <a aria-label="跳转至github" href="https://github.com/z50n6" target="_blank">
+          <i class="icon icon-github"></i>
+        </a>
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+      
+    
+  </div>
+  
+    Powered by <a href="https://hexo.io/" target="_blank">Hexo</a> <a href="https://github.com/f-dong/hexo-theme-minimalism" target="_blank">Theme</a>
+  
+  
+  
+    
+     |
+    
+      <a href="/atom.xml" target="_blank">RSS</a>
+  
+  
+  
+  
+</div>
+</footer>
+
+
+      </div>
+    </div>
+    
+    
+      
+<div class="scroll-nav" id="scroll-nav">
+  <button type="button" class="scroll-nav-btn" data-scroll="top" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 15l6-6 6 6"></path>
+    </svg>
+  </button>
+  <button type="button" class="scroll-nav-btn" data-scroll="bottom" aria-label="回到底部" title="回到底部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9l6 6 6-6"></path>
+    </svg>
+  </button>
+</div>
+
+      <script src="/js/scroll-nav.js" defer></script>
+    
+    
+<script id="hexo-configurations"> window.theme_config = {"image":{"lazyload_enable":true,"lazyload_placeholder":null,"photo_zoom":"simple-lightbox"},"search":{"enable":true,"type":"json","placeholder":"输入关键词搜索...","algolia":{"appID":"","apiKey":"","indexName":""}},"language":"zh-CN"}; window.is_post = true; </script>
+
+<script src="/js/main.js"></script>
+
+
+
+
+
+
+  <!-- hexo injector body_end start --><style>.mermaid{display:flex;justify-content:center;margin:1.4em 0;overflow-x:auto}</style><script src="/js/mermaid.min.js"></script><script src="/js/mermaid-init.js"></script><!-- hexo injector body_end end --></body>
+</html>
+

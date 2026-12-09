@@ -652,16 +652,6 @@ XSS 用">
 
 
 
-  <script src="/js/simple-lightbox.min.js"></script><script>document.addEventListener('DOMContentLoaded', function() {new SimpleLightbox('.post-detail .simple-lightbox', {fileExt: false,captionsData:'alt'});});</script><script>window.__runMermaid = function () {
-      if (typeof mermaid === 'undefined' || window.__mermaidDone) { return; }
-      window.__mermaidDone = true;
-      var dark = document.documentElement.classList.contains('dark')
-        || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      mermaid.initialize({ startOnLoad: false, securityLevel: 'loose',
-        theme: dark ? "dark" : "default" });
-      mermaid.run({ querySelector: '.mermaid' }).catch(function (e) {
-        console.error('mermaid render failed:', e);
-      });
-    };</script><script src="/vendor/mermaid.min.js" charset="utf-8" onload="window.__runMermaid()"></script><script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js" charset="utf-8" onload="window.__runMermaid()"></script><script>window.addEventListener('load', function () { window.__runMermaid(); });</script></body>
+  <!-- hexo injector body_end start --><style>.mermaid{display:flex;justify-content:center;margin:1.4em 0;overflow-x:auto}</style><script src="/js/mermaid.min.js"></script><script src="/js/mermaid-init.js"></script><!-- hexo injector body_end end --><script src="/js/simple-lightbox.min.js"></script><script>document.addEventListener('DOMContentLoaded', function() {new SimpleLightbox('.post-detail .simple-lightbox', {fileExt: false,captionsData:'alt'});});</script></body>
 </html>
 
