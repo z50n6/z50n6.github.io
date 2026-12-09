@@ -214,6 +214,9 @@
 <p>领域价值确实不在推理循环里，这点有一手证据。</p>
 <p>喀秋莎（Gatyusha）建在 Pi 之上，121 个 migration 全部是业务状态——证据图、能力依赖、意图队列、独立复核、带撤回的经验库。引擎侧的接触面只有一个 <code>src/pi/session-host.ts</code> 适配器和 4 个配置键（<code>agentDir</code> &#x2F; <code>modelsPath</code> &#x2F; <code>provider</code> &#x2F; <code>modelId</code>）。<strong>它的产品是状态机，不是模型调用。</strong></p>
 <p>全链哨兵是另一种做法：fork 了整个 Pi monorepo，但自 fork 点算起净改动只落在 1.5 个包（<code>coding-agent</code> 加 <code>ai</code> 的模型目录与 <code>mcp</code> 两个文件），换来的特权是能直接改 <code>core/system-prompt.ts</code> 把身份写成渗透 Agent。这是「我要改引擎提示词」的代价，不是「我要做领域 Agent」的必需。</p>
+<p>这两个例子都是「从零起」的形态。再往前追一层，「事实—意图」这套写法不是 2026 年新长出来的：Cairn（oritera&#x2F;Cairn，ChainReactors 出的衍迹，TCH 第二届的项目）把它做成了引擎本身——黑板架构加 <strong>Fact &#x2F; Intent &#x2F; Hint</strong> 三个原语，Server 只维护图的一致性，不做任何推理和决策；Agent 读整张图、写回新 Fact、声明下一步 Intent，任务在运行时由图的状态生成，代码里不写死角色。它的 README 写得很直白：不给角色、不给工作流，只给一个起点和一个终点，在未知状态空间里搜路径，渗透只是第一个被验证的域。</p>
+<p>值得注意的是，Cairn 自己也没有去写 agent 循环：worker backend 直接支持 Claude Code、Codex 和 Pi。它造的是图、契约和调度，模型调用那一层照样外包。第一章那句判断在它身上同样成立。</p>
+<p>这条线的影子在后面几个项目里都能找到。ARTEX 的 README 末尾「参考」一节就挂着 oritera&#x2F;Cairn，它的探索图节点是 <code>goal / intent / fact / finding / hint</code>，边是 <code>spawns / derived_from / yields / proves</code>——本质是同一张图加上 finding 与资产锚点。喀秋莎的证据图、能力依赖、意图队列是同一套原语的另一种实现（仓库里没有直接引用 Cairn，是同源而非 fork）。「事实可推翻、意图可追责、状态在图上不在对话里」这几条，出处在这里。</p>
 <p>三层定下来，守不守得住有五条判据：</p>
 <div class="table-scroll"><table>
 <thead>
@@ -336,6 +339,7 @@
 <p>要做安全，也别只在安全圈里找答案。圈外的通用项目一开始就按「通用、可迁移」设计，状态外置、任务派发、会话 fork 与 handoff 这些能力，人家为解决协作问题先解决了；随便拎一个思路搬进 AI 渗透，在圈内看都像创新。</p>
 <p>评测分数是参照，不是目标。同一套题上反复迭代，系统会不知不觉学会这套题，分数涨了，真实能力未必跟着涨。靶场里目标就在那儿，打挂了重开；真实环境里要先证明授权、控制噪声、留下证据链。闸门保证的是「模型没有越界」，不保证「结论是对的」。报告最后签字那支笔，还是在人手上。</p>
 <h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
+<li>oritera&#x2F;Cairn（衍迹）仓库 README 与 <code>docs/specs/server-protocol.md</code>：Fact &#x2F; Intent &#x2F; Hint 与黑板架构的原始定义</li>
 <li>YAK Project《网络安全 Harness 的悲歌》，2026-10-23</li>
 <li>Ai迷思录《少即是多，Agent 极简实践》，2026-09-02</li>
 <li>Ai迷思录《写轮子造手架，步入AI黄金年代！》，2026-09-09</li>
