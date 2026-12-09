@@ -1302,6 +1302,7 @@ html.dark .top-box li a:hover {
     padding: 3px 5px;
     border-radius: 4px;
     word-break: break-word;
+    text-wrap: pretty;
   }
 }
 @media (max-width: 600px) {
