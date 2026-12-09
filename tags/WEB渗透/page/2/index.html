@@ -161,16 +161,45 @@
 
 <section class="post-item">
     <div class="post-date" aria-hidden="true">
-      <span class="post-date__m">06月</span>
-      <span class="post-date__d">28</span>
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">21</span>
     </div>
     <div class="content">
-      <a href="/2026/06/28/web-dos/">
-        <h2 class="post-title">Web 拒绝服务（DoS）</h2>
+      <a href="/2023/07/21/csrf/">
+        <h2 class="post-title">CSRF 跨站请求伪造</h2>
       </a>
-      <a href="/2026/06/28/web-dos/">
+      <a href="/2023/07/21/csrf/">
           <div class="post-abstract">
-            一、是什么 Web 拒绝服务的本质： 服务端有一段”资源生成”逻辑，其中的参数被客户端控制，且没有对生成资源的规模做限制。攻击者把参数放大到极端值后，服务器 CPU &#x2F; 内存 &#x2F; 磁盘被吃满，拒绝正常请求。
+            一、基本原理 1.1 是什么 CSRF（Cross-Site Request Forgery，跨站请求伪造），也叫 One Click Attack 或 Session Riding。
+          </div>
+      </a>
+      <div class="post-meta-row">
+        
+          
+            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
+          
+            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
+          
+        
+        <span class="post-meta-row__read">· 14 分钟</span>
+      </div>
+    </div>
+  </section>
+
+
+
+<section class="post-item">
+    <div class="post-date" aria-hidden="true">
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">20</span>
+    </div>
+    <div class="content">
+      <a href="/2023/07/20/crlf-injection/">
+        <h2 class="post-title">CRLF 注入（HTTP 响应拆分）</h2>
+      </a>
+      <a href="/2023/07/20/crlf-injection/">
+          <div class="post-abstract">
+            一、什么是 CRLF CRLF 是 CR（回车， \r ， %0d ）+ LF（换行， \n ， %0a ） 的组合。在 HTTP 协议里，这个组合子是骨架级的角色： 请求行 &#x2F;
           </div>
       </a>
       <div class="post-meta-row">
@@ -190,16 +219,16 @@
 
 <section class="post-item">
     <div class="post-date" aria-hidden="true">
-      <span class="post-date__m">06月</span>
-      <span class="post-date__d">28</span>
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">19</span>
     </div>
     <div class="content">
-      <a href="/2026/06/28/xss/">
-        <h2 class="post-title">XSS 跨站脚本攻击</h2>
+      <a href="/2023/07/19/arbitrary-file-read/">
+        <h2 class="post-title">任意文件读取 / 下载</h2>
       </a>
-      <a href="/2026/06/28/xss/">
+      <a href="/2023/07/19/arbitrary-file-read/">
           <div class="post-abstract">
-            一、概述 1.1 是什么 跨站脚本攻击（Cross-Site Scripting），由于与 CSS 重名，更名为 XSS。本质是 客户端代码注入 ——攻击者在合法网站中注入恶意脚本，用户访问被注入的页面时，浏览器解析并执行这段 JS。 XSS 用 JavaScript 完成攻击。
+            一、概述 1.1 是什么 一些网站提供文件查看或下载功能。如果对用户指定的文件没有限制或限制可被绕过，就可以读取任意文件——源代码、配置文件、系统敏感文件。 任意文件读取和下载本质无区别： 信息都是从服务端流向浏览器 ，差异只在表现形态（页面展示 vs 触发下载行为）。
           </div>
       </a>
       <div class="post-meta-row">
@@ -210,7 +239,7 @@
             <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
           
         
-        <span class="post-meta-row__read">· 23 分钟</span>
+        <span class="post-meta-row__read">· 7 分钟</span>
       </div>
     </div>
   </section>
@@ -219,43 +248,14 @@
 
 <section class="post-item">
     <div class="post-date" aria-hidden="true">
-      <span class="post-date__m">06月</span>
-      <span class="post-date__d">28</span>
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">14</span>
     </div>
     <div class="content">
-      <a href="/2026/06/28/xxe/">
-        <h2 class="post-title">XML 外部实体注入（XXE）</h2>
-      </a>
-      <a href="/2026/06/28/xxe/">
-          <div class="post-abstract">
-            一、概述 XXE（XML External Entity Injection），XML 外部实体注入。漏洞出现是因为应用程序解析 XML 输入时 没有禁用外部实体加载 ，攻击者可以加载恶意外部资源。
-          </div>
-      </a>
-      <div class="post-meta-row">
-        
-          
-            <a class="tagchip" href="/tags/WEB%E6%B8%97%E9%80%8F/">WEB渗透</a>
-          
-            <a class="tagchip" href="/tags/%E5%9F%BA%E7%A1%80%E6%BC%8F%E6%B4%9E/">基础漏洞</a>
-          
-        
-        <span class="post-meta-row__read">· 17 分钟</span>
-      </div>
-    </div>
-  </section>
-
-
-
-<section class="post-item">
-    <div class="post-date" aria-hidden="true">
-      <span class="post-date__m">12月</span>
-      <span class="post-date__d">28</span>
-    </div>
-    <div class="content">
-      <a href="/2025/12/28/rce/">
+      <a href="/2023/07/14/rce/">
         <h2 class="post-title">RCE 远程代码/命令执行</h2>
       </a>
-      <a href="/2025/12/28/rce/">
+      <a href="/2023/07/14/rce/">
           <div class="post-abstract">
             一、概念与本质 RCE（Remote Code&#x2F;Command Execution）分两层意思： 代码执行 ：用户输入被当作脚本代码解析执行（ eval(&#39;phpinfo();&#39;) ） 命令执行…
           </div>
@@ -277,14 +277,14 @@
 
 <section class="post-item">
     <div class="post-date" aria-hidden="true">
-      <span class="post-date__m">01月</span>
-      <span class="post-date__d">21</span>
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">08</span>
     </div>
     <div class="content">
-      <a href="/2025/01/21/web-vuln-overview/">
+      <a href="/2023/07/08/web-vuln-overview/">
         <h2 class="post-title">基础漏洞</h2>
       </a>
-      <a href="/2025/01/21/web-vuln-overview/">
+      <a href="/2023/07/08/web-vuln-overview/">
           <div class="post-abstract">
             CRLF注入 CSRF跨站请求伪造 JWT攻防 RCE SQL注入 sql-inject导图 SSRF URL重定向 web拒绝服务 XML外部注入实体-XXE漏洞 XSS 跨站脚本攻击 任意文件包含-概述-利用-防御…
           </div>
@@ -306,14 +306,14 @@
 
 <section class="post-item">
     <div class="post-date" aria-hidden="true">
-      <span class="post-date__m">12月</span>
-      <span class="post-date__d">31</span>
+      <span class="post-date__m">07月</span>
+      <span class="post-date__d">03</span>
     </div>
     <div class="content">
-      <a href="/2023/12/31/business-logic/">
+      <a href="/2023/07/03/business-logic/">
         <h2 class="post-title">业务逻辑漏洞</h2>
       </a>
-      <a href="/2023/12/31/business-logic/">
+      <a href="/2023/07/03/business-logic/">
           <div class="post-abstract">
             1、业务安全概述 1.1业务安全现状 1.1.1、业务逻辑漏洞 近年来，随着信息化技术的迅速发展和全球一体化进程的不断加快，计算机和⽹络已经成为与所有⼈都息息相关的⼯具和媒介，个⼈的⼯作、⽣活和娱乐，企业的管理，乃⾄国家的发展和改⾰都⽆处其外。
           </div>
