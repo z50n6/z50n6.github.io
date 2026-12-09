@@ -210,6 +210,18 @@
 <blockquote>
 <p>这一层判断在安全场景里格外关键：AI 能显著加快信息收集、PoC 编写、<br>报告整理，但<strong>最终的验证与定性仍要人来做</strong> —— 误报和「看起来能打」<br>是这行最容易翻车的地方。</p>
 </blockquote>
+<h2 id="🧠-在学的：自主渗透-Agent-的工程设计"><a href="#🧠-在学的：自主渗透-Agent-的工程设计" class="headerlink" title="🧠 在学的：自主渗透 Agent 的工程设计"></a>🧠 在学的：自主渗透 Agent 的工程设计</h2><p>最近在学自主渗透 Agent 怎么设计：让它自己走完一条测试链，还能复现每一步。</p>
+<ul>
+<li><strong>引擎做好的不重写。</strong> 推理、工具调度、会话这些沿用现成 harness，只在外面接协议、映射状态、传权限；自己重造一遍，下个版本就得跟着重写。</li>
+<li><strong>状态放文件里。</strong> 进度、线索、已排除的路都落到文件，不靠对话历史，换轮次换模型都接得上。</li>
+<li><strong>循环要有闸。</strong> 多跑几遍的前提是每遍只带增量、不信上轮结论，否则只是把同一个错重复 N 遍。</li>
+<li><strong>权限靠边界，不靠提示词。</strong> 写在提示里的禁令会被上下文稀释，挂在工具、网络、挂载上的才算数。</li>
+</ul>
+<h2 id="🔐-AI-For-Security：我看到的几点"><a href="#🔐-AI-For-Security：我看到的几点" class="headerlink" title="🔐 AI For Security：我看到的几点"></a>🔐 AI For Security：我看到的几点</h2><ul>
+<li><strong>误报太多等于没报。</strong> 与其让模型逐条判断告警，不如把判断沉淀成更细的规则：一次查清，就记下当场看到的东西和依据；下一轮先读经验，再干活。</li>
+<li><strong>脚本算死数，模型写人话。</strong> 统计、关联、去重交给代码，判断和叙述交给模型；让两边混着干，是幻觉的温床。</li>
+<li><strong>编排做减法，随机性做加法。</strong> 底座稳了之后，同一目标多跑几遍、中途换模型，比把流程框得更死有用。</li>
+</ul>
 <h2 id="✍️-我在这里会分享"><a href="#✍️-我在这里会分享" class="headerlink" title="✍️ 我在这里会分享"></a>✍️ 我在这里会分享</h2><ul>
 <li>AI 辅助渗透测试的实践与踩坑（Claude Code &#x2F; Pi &#x2F; DSH &#x2F; Hermes、Skills、MCP 等）</li>
 <li>安全服务项目中的方法沉淀与复盘思路</li>
@@ -226,7 +238,7 @@
         </div>
           
         <div class="top-div">
-          <ol class="top-box"><li class="top-box-item top-box-level-3"><a class="top-box-link" href="#%F0%9F%93%9C-%E6%8C%81%E6%9C%89%E8%AF%81%E4%B9%A6"><span class="top-box-text">📜 持有证书</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%F0%9F%9B%A0-%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C%E5%86%85%E5%AE%B9"><span class="top-box-text">🛠 日常工作内容</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%F0%9F%A4%96-%E6%AD%A3%E5%9C%A8%E5%81%9A%E7%9A%84%E4%BA%8B%EF%BC%9AAI-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B8%97%E9%80%8F"><span class="top-box-text">🤖 正在做的事：AI 自动化渗透</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E2%9C%8D%EF%B8%8F-%E6%88%91%E5%9C%A8%E8%BF%99%E9%87%8C%E4%BC%9A%E5%88%86%E4%BA%AB"><span class="top-box-text">✍️ 我在这里会分享</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%F0%9F%A7%AD-%E5%9C%A8%E6%8A%98%E8%85%BE"><span class="top-box-text">🧭 在折腾</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%85%B3%E4%BA%8E%E6%9C%AC%E7%AB%99"><span class="top-box-text">关于本站</span></a></li></ol>
+          <ol class="top-box"><li class="top-box-item top-box-level-3"><a class="top-box-link" href="#%F0%9F%93%9C-%E6%8C%81%E6%9C%89%E8%AF%81%E4%B9%A6"><span class="top-box-text">📜 持有证书</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%F0%9F%9B%A0-%E6%97%A5%E5%B8%B8%E5%B7%A5%E4%BD%9C%E5%86%85%E5%AE%B9"><span class="top-box-text">🛠 日常工作内容</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%F0%9F%A4%96-%E6%AD%A3%E5%9C%A8%E5%81%9A%E7%9A%84%E4%BA%8B%EF%BC%9AAI-%E8%87%AA%E5%8A%A8%E5%8C%96%E6%B8%97%E9%80%8F"><span class="top-box-text">🤖 正在做的事：AI 自动化渗透</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%F0%9F%A7%A0-%E5%9C%A8%E5%AD%A6%E7%9A%84%EF%BC%9A%E8%87%AA%E4%B8%BB%E6%B8%97%E9%80%8F-Agent-%E7%9A%84%E5%B7%A5%E7%A8%8B%E8%AE%BE%E8%AE%A1"><span class="top-box-text">🧠 在学的：自主渗透 Agent 的工程设计</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%F0%9F%94%90-AI-For-Security%EF%BC%9A%E6%88%91%E7%9C%8B%E5%88%B0%E7%9A%84%E5%87%A0%E7%82%B9"><span class="top-box-text">🔐 AI For Security：我看到的几点</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E2%9C%8D%EF%B8%8F-%E6%88%91%E5%9C%A8%E8%BF%99%E9%87%8C%E4%BC%9A%E5%88%86%E4%BA%AB"><span class="top-box-text">✍️ 我在这里会分享</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%F0%9F%A7%AD-%E5%9C%A8%E6%8A%98%E8%85%BE"><span class="top-box-text">🧭 在折腾</span></a></li><li class="top-box-item top-box-level-2"><a class="top-box-link" href="#%E5%85%B3%E4%BA%8E%E6%9C%AC%E7%AB%99"><span class="top-box-text">关于本站</span></a></li></ol>
         </div>
           
       </div>

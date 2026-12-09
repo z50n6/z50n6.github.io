@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://z50n6.github.io/about/index.html</loc>
+    
+    <lastmod>2026-12-09</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://z50n6.github.io/tools-extension/</loc>
     
     <lastmod>2026-12-09</lastmod>
@@ -50,15 +59,6 @@
     <loc>https://z50n6.github.io/2026/08/09/windows-intrusion-response/</loc>
     
     <lastmod>2026-09-28</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://z50n6.github.io/about/index.html</loc>
-    
-    <lastmod>2026-09-27</lastmod>
     
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
