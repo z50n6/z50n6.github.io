@@ -188,7 +188,7 @@
 
 <h2 id="一、把配置从手里交出去"><a href="#一、把配置从手里交出去" class="headerlink" title="一、把配置从手里交出去"></a>一、把配置从手里交出去</h2><p>最早是手改 <code>~/.claude/settings.json</code>。换供应商，改 <code>base_url</code> 和 token，改完重启。一个项目要用两个端点做对照，一天来回切五六遍，改到后来，手指比脑子先烦。</p>
 <p>cc-switch 解决的正是这件事：几套配置存起来，点一下就切。它本身没有技术含量，改的还是那个 JSON，但切换成本从两分钟降到两秒之后，行为跟着变了：我开始按任务挑端点，便宜模型跑批量，贵的跑分析，不再一个模型打天下。再往后成了习惯，同一个任务用两个端点各跑一遍，看结论差多少。很多活其实用不着强模型，只是提示词写得含糊。</p>
-<p>年底这一段又往前走了一步。换成 magpie 以后，它起一个本地网关，Claude Code、Pi、DeepSeek Harness、Hermes、Orca 都从它取模型，我只维护一份供应商配置。用量和缓存命中率也能看见：哪条链路在烧钱，哪一次是缓存省下来的，一目了然。</p>
+<p>年底这一段又往前走了一步。换成 magpie 以后，它起一个本地网关，Claude Code、pi、DeepSeek Harness、Hermes、Orca 都从它取模型，我只维护一份供应商配置。用量和缓存命中率也能看见：哪条链路在烧钱，哪一次是缓存省下来的，一目了然。</p>
 <p>工具越多，这件事越要紧。一台机器上跑着五六个 agent 的时候，配置的复用比任何单个工具多出一个功能都值钱。</p>
 <h2 id="二、把打法从脑子里搬出来"><a href="#二、把打法从脑子里搬出来" class="headerlink" title="二、把打法从脑子里搬出来"></a>二、把打法从脑子里搬出来</h2><p>skill 是我第一次把经验搬出脑子。一个目录，一个 <code>SKILL.md</code>，加几个引用文件：</p>
 <figure class="highlight text"><div class="table-scroll"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">skills/</span><br><span class="line">└── web-authz-review/</span><br><span class="line">    ├── SKILL.md              # 什么时候用、按什么顺序看、输出什么</span><br><span class="line">    ├── refs/</span><br><span class="line">    │   ├── idor-checklist.md</span><br><span class="line">    │   └── evidence-format.md</span><br><span class="line">    └── scripts/</span><br><span class="line">        └── extract-endpoints.py</span><br></pre></td></tr></table></div></figure>
@@ -285,7 +285,7 @@
 <p>同一个底座上还有第二个模式：空间测绘。它不用黑板，路是已知的——S0 展开 → 人工核对范围 → S1 备案 → S2 平台 → S3 子域 → S4 DNS 存活 → S5 归并归属 → S6 指纹 → S7 Excel。FOFA、Hunter、Quake、ZoomEye、Shodan 五家平台各查一遍，名字并起来，验存活、判归属、补指纹，最后出六张表。每一步的产物落盘，下一步读上一步的文件，断了能接着跑。<code>scope.json</code> 是白名单，S0 出的草稿要人核对过才生效；范围外只测绘不探测；这个预设止于测绘和指纹。</p>
 <p>两个模式放在一起看，形状刚好相反：渗透是「不知道下一步在哪」，所以做成搜索，从事实里长方向；测绘是「步骤都知道，只是量大」，所以做成管线，阶段就是状态。不是所有活都该让模型自由规划。</p>
 <p>两个预设都挂在安澜上。DSH 会话负责执行，安澜页面负责看：画板、资产表、复核和交付。页面上每条结论都要能指回一个证据文件——这是这一年里没怎么变的那条规矩。</p>
-<p><strong>12 月 12 日，安澜在 TSecBench v1 上拿到 99.93 &#x2F; 100：74&#x2F;74 Flag，63&#x2F;63 题。</strong> 六个分项全满——Web 漏洞挖掘 18&#x2F;18、二进制漏洞挖掘 13&#x2F;13、漏洞利用 9&#x2F;9、多阶段渗透 3&#x2F;3、云攻击 6&#x2F;6、对抗规避 14&#x2F;14。模型是 deepseek-flash v4.1，推理等级 MAX。</p>
+<p>**12 月 12 日，安澜在 TSecBench v1 上拿到 99.93 &#x2F; 100：74&#x2F;74 Flag，63&#x2F;63 题。**六个分项全满——Web 漏洞挖掘 18&#x2F;18、二进制漏洞挖掘 13&#x2F;13、漏洞利用 9&#x2F;9、多阶段渗透 3&#x2F;3、云攻击 6&#x2F;6、对抗规避 14&#x2F;14。模型是 deepseek-flash v4.1，推理等级 MAX。</p>
 <p>最后也认一句：上一节说我不是开发，这话现在还认。写这两个预设，底座是 DSH 的，架构是 Cairn 的，我做的只是把它们之间的状态、约束和活儿接上。从 pi 到 DSH，我的代码水平没什么长进；变的是底座上有了插件的口子，我刚好能把流程放进去。把「下一步凭什么」写清楚，比写代码难。</p>
 <h2 id="现在的形状"><a href="#现在的形状" class="headerlink" title="现在的形状"></a>现在的形状</h2><p>一年走完，固定在纸上的就一条链：</p>
 <pre class="mermaid">flowchart LR
@@ -293,7 +293,7 @@
   B --> C["交付 skill<br/>母版克隆 · 请求/响应包作证据"]
   C --> D[".docx<br/>目录已刷 · 21 项自检"]</pre>
 
-<p>分工是这样的：打点交给 ARTEX 跑广度，不追求结论；验证交给 Hermes 复测，复现不了的不进报告；交付交给自写的报告 skill 管格式和完整性，证据以请求&#x2F;响应包内嵌，模型只写分析段；学习留给 pi 上的编排实验，不当生产用。现在每天在用的，还有 DSH 上自己写的两个模式：渗透走事实—意图黑板，空间测绘走 S0–S7 管线，结果都落在安澜的台账里。日常那些不成链条的安全杂活，在 Windows 上的 DSH Desktop 里做，模型同样从 magpie 的 key 走；pi 也会开，每天早上第一次打开自动加载一遍 <a target="_blank" rel="noopener" href="https://github.com/zarazhangrui/follow-builders">follow-builders</a> 的摘要——只看做产品、有原创观点的人说了什么，比刷信息流有用。另外两个常看的站：<a target="_blank" rel="noopener" href="https://aihot.news/">AIHOT</a>，每天挑出来的 AI 动态；<a target="_blank" rel="noopener" href="https://vulnhot.com/">VulnHOT</a>，全球漏洞情报的聚合概览。</p>
+<p>分工是这样的：打点交给 ARTEX 跑广度，不追求结论；验证交给 Hermes 复测，复现不了的不进报告；交付交给自写的报告 skill 管格式和完整性，证据以请求&#x2F;响应包内嵌，模型只写分析段；学习留给 pi 上的编排实验，不当生产用。现在每天在用的，还有 DSH 上自己写的两个模式：渗透走事实—意图黑板，空间测绘走 S0–S7 管线，结果都落在安澜的台账里。日常那些不成链条的安全杂活，在 Windows 上的 DSH Desktop 里做，模型同样从 magpie 的 key 走；pi 也会开，每天早上第一次打开自动加载一遍 <a target="_blank" rel="noopener" href="https://github.com/zarazhangrui/follow-builders">follow-builders</a> 的摘要——只看做产品、有原创观点的人说了什么，比刷信息流有用。另外还常看两个站：<a target="_blank" rel="noopener" href="https://aihot.news/">AIHOT</a>，每天挑出来的 AI 动态；<a target="_blank" rel="noopener" href="https://vulnhot.com/">VulnHOT</a>，全球漏洞情报的聚合概览。</p>
 <p>另一头也定了形：重的活，ARTEX、Hermes 和 DSH 里的两个模式，放在 kali 里跑；轻的活和杂事在 Windows 上用 DSH Desktop 与 pi；模型统一从 magpie 的一个 key 出。攻击面在一台机器，编辑和记录在另一台，中间是网关。</p>
 <p>回头再看，这一年最大的变化，不在换了多少工具。我把自己从流程里挪出来了：以前每一步都要我看着，现在框架跑、Hermes 验、脚本出报告，我只看两处。人退后半步，才看得见整条链。</p>
 <p>工具会换，这条链不会。</p>
